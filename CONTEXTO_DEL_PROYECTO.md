@@ -59,7 +59,7 @@ Principales: Minimarket Manager (destacado, monitor), El Rincón del Vino (telé
 
 La ficha de Minimarket Manager fue actualizada con el contexto proporcionado por Jorge: POS y administración offline en el PC principal, sincronización cuando hay internet y administración remota con cuentas autorizadas mediante Supabase y Render. La galería utiliza diez capturas actualizadas: siete locales y tres remotas, incluyendo celular y tablet. La tarjeta muestra resumen comercial, POS y reportes remotos. Las leyendas distinguen el entorno de cada captura. Los textos para otras plataformas se entregan en el chat, según la preferencia de Jorge.
 
-La ficha de Travel Calculator se actualizó el 22 de septiembre de 2026 con contexto obtenido de dos sesiones de Claude Code que mantienen el desarrollo de ese proyecto (no de Jorge directamente), contrastado contra el bundle JavaScript servido en `https://travel-calculator-44v.pages.dev/`. Agrega: cálculo como invitado sin cuenta (antes solo había demo estática) además del guardado autenticado, declaración de un vehículo fuera de catálogo, manejo de sesión que reintenta como invitado si el token vence a mitad de un cálculo, límites de solicitudes con Flask-Limiter, corrección de condiciones de carrera del mapa de Google Maps, y el paso a producción real: frontend en Cloudflare Pages, backend en Render y base de datos migrada a Neon (antes Render PostgreSQL), con `pool_pre_ping` habilitado tras un incidente real de conexiones muertas. Se agregó el enlace de demo. El texto público ya no cita un número de pruebas ni atribuye un framework de pruebas al backend: la cifra de 56 provino de contar `def test_` en el código, no de una corrida verificada, y el propio README (desactualizado también en el estado de despliegue) todavía indica 17 pruebas con `unittest`, no con pytest. Antes de citar un número de pruebas o un framework de pruebas de backend específico en la ficha pública, confirmarlo directamente en el repositorio de Travel Calculator.
+La ficha de Travel Calculator se actualizó el 22 de septiembre de 2026 con contexto obtenido de dos sesiones de Claude Code que mantienen el desarrollo de ese proyecto (no de Jorge directamente), contrastado contra el bundle JavaScript servido en `https://travel-calculator-44v.pages.dev/`. Agrega: cálculo como invitado sin cuenta (antes solo había demo estática) además del guardado autenticado, declaración de un vehículo fuera de catálogo, manejo de sesión que reintenta como invitado si el token vence a mitad de un cálculo, límites de solicitudes con Flask-Limiter, corrección de condiciones de carrera del mapa de Google Maps, y el paso a producción real: frontend en Cloudflare Pages, backend en Render y base de datos migrada a Neon (antes Render PostgreSQL), con `pool_pre_ping` habilitado tras un incidente real de conexiones muertas. Se agregó el enlace de demo. El texto público ya no cita un número de pruebas ni atribuye un framework de pruebas al backend: la cifra de 56 provino de contar `def test_` en el código, no de una corrida verificada, y el propio README (desactualizado también en el estado de despliegue) todavía indica 17 pruebas con `unittest`, no con pytest. Antes de citar un número de pruebas o un framework de pruebas de backend específico en la ficha pública, confirmarlo directamente en el repositorio de Travel Calculator. Actualización del 25 de noviembre de 2026: parte de esta ficha quedó desactualizada (por ejemplo, los mapas ya no usan Google Maps); ver «Travel Calculator: evolución técnica y conocimiento adquirido como desarrollador Full Stack», más abajo.
 
 Minimarket Manager y Travel Calculator tienen repositorio privado por estar en producción; su ficha lo indica con `repoPrivado`. No agregar enlaces a esos repositorios. Jorge planea grabar videos: primero de Travel Calculator (para LinkedIn) y después de Minimarket Manager. El modal ya admite `type: "video"` en `media`.
 
@@ -70,6 +70,87 @@ El arreglo `proyectos` reúne id, título, categoría, resumen, repositorio, rol
 `media` contiene la galería completa. `phoneMedia`, cuando existe, selecciona capturas para la tarjeta; también se utiliza para tarjetas de otros dispositivos. Cada captura identifica `src`, `alt` y, cuando corresponde, `device: "phone"` o `"tablet"`. Conservar las proporciones reales y el propósito de cada selección.
 
 Las demos son opcionales. Short URL tiene demo y documentación API configuradas; Travel Calculator suma un enlace de demo desde el 22 de septiembre de 2026. Esto no verifica la disponibilidad permanente de esos servicios.
+
+### Travel Calculator: evolución técnica y conocimiento adquirido como desarrollador Full Stack
+
+Contexto interno para redactar la ficha, el perfil y respuestas de entrevista; no es texto público. Preparado el 25 de noviembre de 2026 por una sesión de Claude Code que mantiene Travel Calculator. Fuentes: historial de Git del repositorio (250 commits, del 21 de diciembre de 2024 al 25 de noviembre de 2026), su carpeta `docs/`, `DEVELOPMENT_NOTES.md` y `AGENTS.md`, y el trabajo detallado de esa sesión sobre los PR #26 a #29. Solo los casos marcados como «de la sesión» tienen la investigación documentada; los demás se reconstruyen desde los mensajes de commit. Seguir la regla general: verificar en el repositorio de Travel Calculator cualquier cifra o afirmación antes de publicarla.
+
+**Cambios respecto de la ficha del 22 de septiembre de 2026** (verificados en el repositorio):
+
+- Mapas: desde el release candidate del 28 de octubre de 2026 se usan MapLibre GL JS y LocationIQ (cartografía, autocompletado, geocodificación inversa y rutas), no Google Maps. La corrección de condiciones de carrera del mapa de Google Maps es un antecedente histórico válido, no el estado actual. Clima y elevación: Open-Meteo.
+- Incorporado después de esa fecha: inicio de sesión con Google (1 de octubre), guardado del cálculo de invitado tras autenticarse (PR #14), verificación de correo solo para cuentas nuevas (PR #15), recuperación de contraseña (PR #16), eliminación de cuenta con reautenticación (PR #17), cuotas de solicitudes, catálogo chileno ampliado a 35 vehículos con fuentes documentadas, mejoras de mapa y formulario en móvil, y recuperación de sesión ante arranques lentos del servidor con avisos visibles (PR #28, en producción).
+- PR #29 (avatares persistentes y «Configuración de cuenta» contraída): abierto y sin integrar el 25 de noviembre de 2026. Requiere aplicar antes una migración en Neon. No presentarlo como funcionalidad publicada.
+- Travel Calculator no usa TypeScript: el frontend son archivos JavaScript/JSX con PropTypes. No respaldar TypeScript con este proyecto.
+- Pruebas: el repositorio tiene 41 archivos de pruebas de backend con `unittest` y 24 archivos E2E con Playwright. Son recuentos de archivos, no de una corrida; no publicarlos como número de pruebas.
+
+**Etapas del proyecto**
+
+1. Diciembre de 2024 a marzo de 2025, fundamentos: React 18 con Vite, Flask, Google Maps, variables `.env`, CRUD y JWT. Tres API de vehículos probadas y abandonadas (CarsXE, CarAPI y CarQuery). Depuración por prueba y error, con `print` y `console.log`. Commits sin atribución a una IA.
+2. Marzo a junio de 2025, estructura: rutas del backend en blueprints, `Home.jsx` dividido en componentes, cálculo de ruta, clima real y estilos encapsulados.
+3. Diciembre de 2025 a marzo de 2026, calidad y modelo: primeros PR (#1, enero de 2026). Modelo de consumo con peso, pendiente, clima y régimen de conducción; calibración por vehículo con límites; cálculo por segmentos de la ruta y perfil de elevación con control de costos.
+4. Agosto a octubre de 2026, producción y seguridad: APIs pagadas bloqueadas por configuración y Open-Meteo como proveedor. `JWT_SECRET_KEY` obligatorio, validación de propiedad, revocación de tokens al cerrar sesión, límite de intentos de login y logging estructurado. Despliegue en Render, Neon y Cloudflare Pages. Reconstrucción del baseline de Alembic, modo invitado y release candidate. Desde el 16 de septiembre de 2026 hay commits coescritos con Claude.
+5. Octubre y noviembre de 2026, desarrollo dirigido: Jorge definió en `AGENTS.md` tres roles de agente independientes (Technical Lead, QA & Release y AppSec), cada uno en una conversación separada. La implementación detallada la realizan principalmente agentes (ramas `codex/` y Claude Code); Jorge define requisitos y restricciones, aprueba por etapas, decide el orden operativo y verifica directamente en los paneles de producción.
+
+**Competencias, con su nivel de evidencia**
+
+Demostrado (aplicado y validado en el proyecto):
+
+- Aplicación full stack desplegada: SPA en React, API REST en Flask y PostgreSQL, con contrato JSON entre frontend y backend.
+- Autenticación con JWT: expiración, revocación, `session_version`, propiedad de recursos y modo invitado sin persistencia.
+- Modelado de datos con SQLAlchemy y migraciones Alembic; SQLite para pruebas y PostgreSQL en producción.
+- Integración y sustitución de proveedores externos por costo o fiabilidad, con control de cuotas.
+- Lógica de estimación de consumo documentada, con factores acotados y criterios de exactitud («estimación, no medición»).
+- Diseño responsive, accesibilidad básica y estados de carga y error.
+- Git con ramas, PR revisados, preparación por rutas explícitas y merge fijando el SHA esperado.
+- Despliegue en Render, Neon y Cloudflare Pages con variables por entorno.
+
+En consolidación (decisiones propias sobre implementación mayoritariamente asistida por IA; antes de presentarlas como dominio propio, Jorge debe poder explicarlas sin ayuda):
+
+- Coordinación de sesión entre pestañas (`useSyncExternalStore`, Web Locks y cancelación con `AbortController`).
+- Google Sign-In seguro: validación de firma, audiencia y nonce, e identidad por proveedor y `subject`.
+- Verificación de correo, recuperación de contraseña y eliminación de cuenta con reautenticación.
+- Transacciones, locks y `lock_timeout` en PostgreSQL; respaldo y restauración con `pg_dump`.
+- Harnesses E2E con Playwright para condiciones de carrera.
+- Cuotas compartidas de solicitudes.
+
+Pendiente de fortalecer:
+
+- TypeScript.
+- Pruebas unitarias de frontend (Travel Calculator no tiene Vitest ni Jest).
+- Integración continua: el repositorio no tiene workflows de GitHub Actions.
+- Concurrencia e internos de PostgreSQL implementados de forma autónoma.
+- Validación estadística del modelo de consumo con más datos reales.
+- Experiencia profesional en equipo: no atribuirla.
+
+**Problemas reales útiles como ejemplos**
+
+Casos de la sesión, con investigación documentada:
+
+- Sesión perdida con el servidor dormido (PR #28): el arranque en frío de Render superaba el timeout de `/api/user` y un 401 cerraba la sesión sin aviso. Solución: reintentos acotados con un presupuesto de unos 60 s, sin reintentar los 401, conservando la sesión ante fallos temporales y mostrando un estado de conexión. Aprendizaje: distinguir fallos temporales de definitivos.
+- Reloj del cliente frente al JWT (BLOCK de QA en el PR #28): el cliente eliminaba un token vigente porque su reloj iba adelantado. Corrección: el `exp` local solo ajusta mensajes; únicamente el 401 del servidor cierra la sesión. Aprendizaje: el cliente nunca es autoridad de seguridad.
+- Carrera entre pestañas (BLOCK de QA en el PR #29): una respuesta tardía sobrescribía el avatar vigente. Corrección: nunca aplicar respuestas obsoletas, consultar el estado canónico y no escribir si no hay cambios. Aprendizaje: concurrencia optimista mediante revisiones.
+- Orden de despliegue con cambio de esquema (PR #29): migrar Neon antes de desplegar el backend, y una detección de capacidad para que la preview no escriba contra el backend antiguo.
+- Qué ejecuta realmente producción: los registros de despliegue de GitHub no coincidían con las rutas que respondía el backend. Se aclaró con sondas anónimas, diffs y la confirmación de Jorge en el panel de Render. Aprendizaje: contrastar las fuentes antes de operar.
+- Script de migración de Neon: QA lo bloqueó por entorno heredado, limpieza no verificada, rutas, cobertura del respaldo y concurrencia. Se corrigió con un entorno permitido explícitamente, rutas validadas y una única transacción con locks acotados. El 25 de noviembre de 2026 seguía pendiente una nueva revisión de QA y no se había ejecutado contra Neon.
+- Regresiones frente a fallos preexistentes: un test de mapa intermitente (diferencia de 2e-14) y un test de migración desactualizado se reprodujeron en un HEAD limpio antes de atribuirlos a un cambio.
+
+Antecedentes reconstruidos desde commits (sin investigación detallada documentada):
+
+- Tres API de vehículos abandonadas (errores 400 y 403, JWT, JSONP) hasta crear un catálogo propio validado.
+- CORS y variables de entorno entre Vite y Flask.
+- Conflictos y reinicio de migraciones en 2025, y reconstrucción del baseline en 2026, que originó la regla de no modificar migraciones históricas.
+- Contraseña frente a hash con bcrypt.
+- Carga duplicada de Google Maps, orden de `useState` y renders excesivos.
+- `psycopg2` que no compilaba en Render.
+- Elevación simulada frente a API pagada para controlar costos.
+
+**Evolución del criterio de ingeniería**
+
+- De la depuración por prueba y error de 2025 al diagnóstico previo, con aprobación por etapas y detención ante riesgos de producción.
+- Gestión explícita del riesgo: ninguna escritura en producción sin autorización, bases desechables para probar y separación entre una aprobación de calidad y la autorización para publicar.
+- Validación exigida: cada BLOCK de QA se cerró con una regresión que reproduce exactamente el fallo.
+- Dirección de agentes de IA: roles independientes que se contrastan, condiciones verificables y rechazo de entregas incompletas. Los tres BLOCK de noviembre de 2026 surgieron de revisar críticamente código generado por IA.
+- Autonomía: alta en producto, prioridades, decisiones operativas y verificación. Menor en la implementación detallada de las piezas avanzadas más recientes.
 
 ## Identidad visual e interacciones a preservar
 
