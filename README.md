@@ -4,8 +4,8 @@
 
 Portafolio profesional bilingüe (español / inglés) desarrollado en React para presentar proyectos, tecnologías, perfil y datos de contacto. Incluye casos de desarrollo full stack como Minimarket Manager, con POS offline y administración remota, y Travel Calculator, publicado en producción.
 
-- Sitio: <https://jorgeoteiza.github.io>
-- Versión en inglés: <https://jorgeoteiza.github.io/?lang=en>
+- Sitio: <https://jacou.cl>
+- Versión en inglés: <https://jacou.cl/?lang=en>
 
 ## Características
 
@@ -64,7 +64,7 @@ npm run build
 
 ## Despliegue
 
-El proyecto está configurado para publicarse en `https://jorgeoteiza.github.io`.
+El proyecto está configurado para publicarse en `https://jacou.cl`.
 
 ```bash
 npm run deploy
