@@ -464,6 +464,10 @@ const proyectos = [
         items: ["React", "TypeScript", "Vite", "React Router", "Recharts"],
       },
       {
+        area: t("Aplicación de escritorio", "Desktop application"),
+        items: ["pywebview", "PyInstaller", "Inno Setup"],
+      },
+      {
         area: t("Servicios remotos", "Remote services"),
         items: [
           t("Supabase · base de datos y autenticación", "Supabase · database and authentication"),
@@ -562,7 +566,7 @@ const proyectos = [
       "El Rincón del Vino began as a collaborative project at 4Geeks Academy. The shop lets visitors explore Chilean wines, compare prices and availability, save favorites and complete a demo purchase across devices.",
     ),
     stack: [
-      { area: "Frontend", items: ["React", "JavaScript"] },
+      { area: "Frontend", items: ["React", "JavaScript", "Bootstrap 5"] },
       {
         area: t("Backend y datos", "Backend & data"),
         items: ["Python", "Flask", "SQLAlchemy", "PostgreSQL", "JWT"],
@@ -721,12 +725,12 @@ const proyectos = [
     ),
     repo: "https://github.com/JorgeOteiza/project_Blog_de_StarWars",
     rol: t(
-      "Desarrollo frontend integral: arquitectura de componentes en React, integración y normalización de SWAPI, estado global, persistencia local, interfaz responsive y gestión de estados de carga, errores e imágenes alternativas.",
-      "End-to-end frontend development: React component architecture, SWAPI integration and normalization, global state, local persistence, responsive interface and handling of loading, error and fallback image states.",
+      "Desarrollo frontend integral: arquitectura de componentes en React, integración y normalización de SWAPI.tech, estado global, persistencia local, interfaz responsive y gestión de estados de carga, errores e imágenes alternativas.",
+      "End-to-end frontend development: React component architecture, SWAPI.tech integration and normalization, global state, local persistence, responsive interface and handling of loading, error and fallback image states.",
     ),
     enfoque: t(
-      "Aplicación web interactiva que transforma los datos de SWAPI en un archivo galáctico visual y responsive, con navegación por categorías, catálogos paginados, fichas detalladas y una colección de favoritos persistente.",
-      "An interactive web app that turns SWAPI data into a visual, responsive galactic archive, with category navigation, paginated catalogs, detail pages and a persistent favorites collection.",
+      "Aplicación web interactiva que transforma los datos de SWAPI.tech en un archivo galáctico visual y responsive, con navegación por categorías, catálogos paginados, fichas detalladas y una colección de favoritos persistente.",
+      "An interactive web app that turns SWAPI.tech data into a visual, responsive galactic archive, with category navigation, paginated catalogs, detail pages and a persistent favorites collection.",
     ),
     media: [
       starWarsMedia[0],
@@ -761,16 +765,16 @@ const proyectos = [
         "Shows paginated catalogs and individual pages with detailed information.",
       ),
       t(
-        "Carga progresivamente nuevos registros desde SWAPI.",
-        "Progressively loads new records from SWAPI.",
+        "Carga progresivamente nuevos registros desde SWAPI.tech.",
+        "Progressively loads new records from SWAPI.tech.",
       ),
       t(
         "Permite añadir y eliminar elementos de una colección de favoritos.",
         "Lets users add and remove items from a favorites collection.",
       ),
       t(
-        "Conserva los favoritos entre sesiones mediante LocalStorage.",
-        "Keeps favorites across sessions with LocalStorage.",
+        "Conserva los favoritos entre sesiones mediante localStorage.",
+        "Keeps favorites across sessions with localStorage.",
       ),
       t(
         "Gestiona estados de carga, errores e imágenes alternativas.",
@@ -787,12 +791,12 @@ const proyectos = [
         items: ["React", "JavaScript", "React Router", "Context API", "HTML5", "CSS3"],
       },
       { area: t("Herramientas", "Tooling"), items: ["Webpack", "Babel", "ESLint", "npm"] },
-      { area: t("Servicio externo", "External service"), items: ["SWAPI"] },
-      { area: t("Persistencia", "Persistence"), items: ["LocalStorage"] },
+      { area: t("Servicio externo", "External service"), items: ["SWAPI.tech"] },
+      { area: t("Persistencia", "Persistence"), items: ["localStorage"] },
     ],
     aporteTecnico: t(
-      "Implementé una capa centralizada para consultar y transformar los datos de SWAPI, acompañada de componentes reutilizables para representar diferentes tipos de recursos sin duplicar lógica entre categorías. La aplicación gestiona paginación, estados de carga, errores, rutas dinámicas y favoritos persistentes. También incorpora un sistema de respaldo de imágenes que recurre a fuentes alternativas o placeholders locales cuando el recurso principal no está disponible.",
-      "I built a centralized layer to fetch and transform SWAPI data, along with reusable components that render different resource types without duplicating logic across categories. The app handles pagination, loading states, errors, dynamic routes and persistent favorites. It also includes an image fallback system that switches to alternative sources or local placeholders when the main resource is unavailable.",
+      "Implementé una capa centralizada para consultar y transformar los datos de SWAPI.tech, acompañada de componentes reutilizables para representar diferentes tipos de recursos sin duplicar lógica entre categorías. La aplicación gestiona paginación, estados de carga, errores, rutas dinámicas y favoritos persistentes. También incorpora un sistema de respaldo de imágenes que recurre a fuentes alternativas o placeholders locales cuando el recurso principal no está disponible.",
+      "I built a centralized layer to fetch and transform SWAPI.tech data, along with reusable components that render different resource types without duplicating logic across categories. The app handles pagination, loading states, errors, dynamic routes and persistent favorites. It also includes an image fallback system that switches to alternative sources or local placeholders when the main resource is unavailable.",
     ),
     tecnologias: ["javascript", "react"],
     secundario: true,
@@ -830,9 +834,10 @@ const proyectos = [
       t("Persistencia de datos en PostgreSQL.", "Data persistence in PostgreSQL."),
     ],
     stack: [
-      { area: "Frontend", items: ["React", "JavaScript", "Vite"] },
-      { area: "Backend", items: ["Python", "FastAPI", "PostgreSQL"] },
-      { area: t("Infraestructura", "Infrastructure"), items: ["Neon", "Render", "GitHub Actions"] },
+      { area: "Frontend", items: ["React", "JavaScript", "Vite", "qrcode"] },
+      { area: "Backend", items: ["Python", "FastAPI"] },
+      { area: t("Datos", "Data"), items: ["SQLAlchemy", "PostgreSQL"] },
+      { area: t("Infraestructura", "Infrastructure"), items: ["Neon", "Render", "Docker", "GitHub Actions"] },
     ],
     aporteTecnico: t(
       "Arquitectura full stack desplegada en producción, con frontend responsive, API documentada, almacenamiento persistente y un flujo automatizado de pruebas y despliegue.",
