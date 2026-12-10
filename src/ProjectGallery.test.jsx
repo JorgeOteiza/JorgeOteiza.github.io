@@ -11,7 +11,7 @@ const dispatchPointer = (target, type, clientX) => {
 };
 
 beforeAll(() => {
-  window.HTMLElement.prototype.scrollIntoView = jest.fn();
+  window.HTMLElement.prototype.scrollIntoView = vi.fn();
 });
 
 test("permite deslizar la imagen grande y la tira de miniaturas", () => {

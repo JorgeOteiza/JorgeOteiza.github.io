@@ -19,7 +19,7 @@ Portafolio profesional bilingüe (español / inglés) desarrollado en React para
 
 ```txt
 src/
-├── App.js                  # Fondo, proveedor de idioma y orden de secciones
+├── App.jsx                  # Fondo, proveedor de idioma y orden de secciones
 ├── components/             # Navbar, Home, Proyectos, Tecnologías, SobreMi, Footer
 ├── data/proyectos.js       # Contenido de cada proyecto, con textos { es, en }
 ├── i18n/
@@ -35,7 +35,7 @@ Para agregar o editar un proyecto, modifica `src/data/proyectos.js`. Cada texto 
 
 ## Requisitos
 
-- Node.js 20 LTS
+- Node.js 22.12+ o 24 LTS
 - npm 10 o superior
 
 ## Desarrollo
@@ -50,16 +50,16 @@ El entorno local estará disponible en `http://localhost:3000`.
 ## Validación
 
 ```bash
-npm test -- --watchAll=false --runInBand
+npm test
 npm run build
 ```
 
 ## Tecnologías
 
-- React 18 (Create React App)
+- React 18 y Vite
 - JavaScript y CSS propio
 - Bootstrap 5 (solo CSS)
-- Jest y React Testing Library
+- Vitest y React Testing Library
 - GitHub Pages
 
 ## Despliegue

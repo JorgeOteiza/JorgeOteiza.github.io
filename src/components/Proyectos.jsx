@@ -3,7 +3,7 @@ import "../styles/Proyectos.css";
 import proyectosBase, { nombresTecnologias } from "../data/proyectos";
 import { localizar, useLanguage } from "../i18n/LanguageContext";
 
-const conPublicUrl = (src) => `${process.env.PUBLIC_URL}${src}`;
+const conPublicUrl = (src) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}${src}`;
 
 const formatearHora = (date, locale) =>
   new Intl.DateTimeFormat(locale, {

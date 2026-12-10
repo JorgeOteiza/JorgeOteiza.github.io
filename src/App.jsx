@@ -49,7 +49,7 @@ function App() {
               aria-hidden="true"
             >
               <source
-                src={`${process.env.PUBLIC_URL}/backgroundEstrellado.mp4`}
+                src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/backgroundEstrellado.mp4`}
                 type="video/mp4"
               />
             </video>

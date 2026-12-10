@@ -66,7 +66,7 @@ const Navbar = () => {
           onClick={(e) => scrollToId(e, "#inicio")}
         >
           <img
-            src={`${process.env.PUBLIC_URL}/logo_portafolio_fullstack_enduro.svg`}
+            src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/logo_portafolio_fullstack_enduro.svg`}
             className="logo-portafolio"
             alt={t.nav.logoAlt}
           />

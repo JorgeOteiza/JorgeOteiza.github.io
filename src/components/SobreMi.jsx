@@ -23,7 +23,7 @@ const SobreMi = () => {
             ))}
           </div>
           <a
-            href={`${process.env.PUBLIC_URL}${t.cv.url}`}
+            href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}${t.cv.url}`}
             className="about-cv-link"
             target="_blank"
             rel="noopener noreferrer"

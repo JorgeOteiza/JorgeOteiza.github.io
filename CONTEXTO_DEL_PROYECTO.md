@@ -18,13 +18,13 @@ Al incorporar contenido, distinguir trabajo individual, colaboración y evoluci�
 
 ## Implementación del sitio
 
-- React 18, JavaScript y JSX; Create React App mediante `react-scripts` 5.
+- React 18, JavaScript y JSX; Vite.
 - CSS propio por componente, variables globales y Bootstrap 5 (solo CSS; el menú móvil se controla con estado de React, sin el bundle JavaScript de Bootstrap).
 - Iconos mediante clases de Font Awesome 6.7.2 cargadas desde cdnjs. No hay paquetes Font Awesome en `package.json`.
 - Internacionalización propia y sin dependencias: `src/i18n/LanguageContext.jsx` (`LanguageProvider`, `useLanguage()` y `localizar()`) y `src/i18n/ui.js` (textos de la interfaz). El idioma inicial sale de `?lang=es|en`, luego de `localStorage` (`portfolio-lang`) y por último del idioma del navegador (español si lo prefiere; inglés en otro caso). Las pruebas fijan el español en `src/setupTests.js`.
 - Página única con navegación por anclas. No hay backend ni React Router implementados en este repositorio.
 - Estado local con `useState`, referencias con `useRef` y efectos con limpieza de listeners e intervalos.
-- Jest y React Testing Library a través de `react-scripts`.
+- Vitest y React Testing Library.
 - Publicación configurada en GitHub Pages mediante `gh-pages`, con destino `https://jorgeoteiza.github.io`.
 
 Las tecnologías descritas en las fichas y en la sección de habilidades no equivalen a las dependencias del portafolio. Por ejemplo, Flask, FastAPI, Vite y TypeScript pertenecen a los proyectos o habilidades presentados.
@@ -34,7 +34,7 @@ Las tecnologías descritas en las fichas y en la sección de habilidades no equi
 | Archivo o carpeta | Responsabilidad |
 | --- | --- |
 | `src/index.js` | Arranque de React, StrictMode y carga de Bootstrap |
-| `src/App.js` | `LanguageProvider`, fondo de video (solo ≥768 px y sin movimiento reducido) y orden: Navbar, Home, Proyectos, Tecnologías, SobreMi, Footer |
+| `src/App.jsx` | `LanguageProvider`, fondo de video (solo ≥768 px y sin movimiento reducido) y orden: Navbar, Home, Proyectos, Tecnologías, SobreMi, Footer |
 | `src/data/proyectos.js` | Datos de los seis proyectos y sus capturas, con textos `t(es, en)`; el orden del arreglo es el de las tarjetas |
 | `src/i18n/` | Contexto de idioma y diccionario de textos de la interfaz |
 | `src/components/Home.js` | Presentación, disponibilidad, CV y redes |
@@ -47,11 +47,11 @@ Las tecnologías descritas en las fichas y en la sección de habilidades no equi
 | `src/styles/Proyectos.css` | Dispositivos, galerías, modal y adaptación responsive |
 | `public/projects/` | Capturas en WebP agrupadas por proyecto (máximo 1920 px de ancho, calidad 80) |
 | `public/logos/` | Logos de tecnologías alojados localmente |
-| `public/index.html` | Idioma, metadatos sociales, fuentes y Font Awesome |
+| `index.html` | Idioma, metadatos sociales, fuentes y Font Awesome |
 | `public/CV_Jorge_Oteiza_Full_Stack_Developer.pdf` | CV en español, enlazado desde Home y SobreMi en modo español |
 | `public/CV_Jorge_Oteiza_Full_Stack_Developer_EN.pdf` | Traducción fiel al inglés del CV, con el mismo diseño, enlazada en modo inglés (`cv.url` en `src/i18n/ui.js`). Si cambia el CV en español, regenerar también la versión en inglés |
 
-`Experiencia.jsx` y su CSS existen, pero el componente no está montado en `App.js`. Fue una decisión de Jorge: la experiencia ya aparece en el CV y en sus perfiles.
+`Experiencia.jsx` y su CSS existen, pero el componente no está montado en `App.jsx`. Fue una decisión de Jorge: la experiencia ya aparece en el CV y en sus perfiles.
 
 ## Presentación de proyectos
 
@@ -184,9 +184,9 @@ El README declara Node 20 y npm 10 o superior. El entorno de la revisión dispon
 
 - El selector de idioma es un control segmentado ES | EN que resalta el idioma activo (`aria-pressed`).
 - En el modal, el ancho de las vistas de tablet y teléfono también se limita por `--modal-device-max-h` (alto del modal menos leyenda y miniaturas), para que no se salgan en pantallas de poca altura, como un notebook de 14" al 100 %. Se verificó en Edge con 1536×730, 1366×768 y 1920×1080.
-- Los metadatos sociales de `public/index.html` están en español: el sitio es estático y los rastreadores sin JavaScript no ven el cambio de idioma. Se declararon `hreflang` y `og:locale:alternate`.
+- Los metadatos sociales de `index.html` están en español: el sitio es estático y los rastreadores sin JavaScript no ven el cambio de idioma. Se declararon `hreflang` y `og:locale:alternate`.
 - Siguen dependiendo de servicios externos las fuentes de Google, Font Awesome y la foto de perfil de GitHub.
-- Se mezclan rutas con `PUBLIC_URL` (componentes) y rutas absolutas desde `/` en los datos; `conPublicUrl()` las resuelve en Proyectos. Revisar ambas si cambia el destino de publicación a una subcarpeta.
+- Se mezclan rutas con `import.meta.env.BASE_URL` (componentes) y rutas absolutas desde `/` en los datos; `conPublicUrl()` las resuelve en Proyectos. Revisar ambas si cambia el destino de publicación a una subcarpeta.
 - Hay cinco capturas de El Rincón del Vino sin referenciar (`cart`, `contact`, `mobile-showcase`, `order-confirmation` y `profile`), conservadas por si se usan más adelante.
 - `build/` ya no se versiona. Se genera con `npm run build` o `npm run deploy`.
 

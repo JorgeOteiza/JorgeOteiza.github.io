@@ -262,7 +262,7 @@ const Tecnologías = () => {
                   <span className="skill-icon-card" key={icon.alt}>
                     {icon.src ? (
                       <img
-                        src={`${process.env.PUBLIC_URL}${icon.src}`}
+                        src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}${icon.src}`}
                         alt=""
                         className={`icon ${icon.invert ? "icon-invert" : ""}`}
                         loading="lazy"

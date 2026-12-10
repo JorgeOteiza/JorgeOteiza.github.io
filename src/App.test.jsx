@@ -162,7 +162,7 @@ test("muestra las capturas adicionales en el proyecto correcto", () => {
 
   fireEvent.click(
     screen.getByRole("button", {
-      name: /archivo galáctico de star wars aplicación react/i,
+      name: /archivo galáctico de star wars/i,
     }),
   );
 

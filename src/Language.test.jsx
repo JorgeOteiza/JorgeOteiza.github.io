@@ -47,7 +47,7 @@ test("cambia todo el portafolio al inglés y recuerda la preferencia", () => {
 });
 
 test("abre el menú móvil y lo cierra al elegir una sección", () => {
-  window.scrollTo = jest.fn();
+  window.scrollTo = vi.fn();
   render(<App />);
 
   const toggler = screen.getByRole("button", { name: "Abrir navegación" });

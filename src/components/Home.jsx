@@ -33,7 +33,7 @@ const Home = () => {
             </button>
             <a
               className="button-secondary"
-              href={`${process.env.PUBLIC_URL}${t.cv.url}`}
+              href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}${t.cv.url}`}
               target="_blank"
               rel="noopener noreferrer"
             >
