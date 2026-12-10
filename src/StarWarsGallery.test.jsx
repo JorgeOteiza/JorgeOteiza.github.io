@@ -14,19 +14,22 @@ test("presenta Archivo Galáctico de Star Wars como una aplicación de exploraci
 
   fireEvent.click(
     screen.getByRole("button", {
-      name: /ver imagen 6 de archivo galáctico de star wars/i,
+      name: /ver imagen 5 de archivo galáctico de star wars/i,
     }),
   );
   expect(
-    screen.getByAltText(/colecciones del archivo galáctico en vista tablet/i),
+    screen.getByAltText(/catálogo de planetas en ipad/i),
   ).toBeInTheDocument();
 
   fireEvent.click(
     screen.getByRole("button", {
-      name: /ver imagen 7 de archivo galáctico de star wars/i,
+      name: /ver imagen 6 de archivo galáctico de star wars/i,
     }),
   );
   expect(
-    screen.getByAltText(/portada responsive del blog de star wars en iphone/i),
+    screen.getByAltText(/menú móvil y colecciones del blog de star wars en iphone/i),
   ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /video del archivo galáctico en escritorio/i }));
+  expect(screen.getByLabelText(/video del archivo galáctico en escritorio/i, { selector: "video" }))
+    .toHaveAttribute("controls");
 });

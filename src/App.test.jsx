@@ -73,7 +73,7 @@ test("muestra la presentación y las secciones principales", () => {
   const shortUrlCard = screen.getByText("Short URL").closest(".other-project-card-shell");
   expect(
     within(shortUrlCard).getByRole("link", { name: /ver aplicación/i }),
-  ).toHaveAttribute("href", "https://short-url-cl.onrender.com/");
+  ).toHaveAttribute("href", "https://short.jacou.cl/");
 });
 
 test("distingue el origen independiente y colaborativo de los proyectos", () => {
@@ -85,7 +85,7 @@ test("distingue el origen independiente y colaborativo de los proyectos", () => 
     }),
   );
   expect(
-    screen.getByText(/proyecto colaborativo desarrollado junto a un equipo de cuatro personas durante la formación en 4geeks academy/i),
+    screen.getByText(/equipo de cuatro personas/i),
   ).toBeInTheDocument();
   expect(
     screen
@@ -173,7 +173,7 @@ test("muestra las capturas adicionales en el proyecto correcto", () => {
   );
 
   expect(
-    screen.getByAltText(/colecciones de personajes, vehículos y planetas/i),
+    screen.getByAltText(/catálogo de personajes de star wars/i),
   ).toBeInTheDocument();
 });
 
@@ -244,36 +244,39 @@ test("permite arrastrar con el mouse la galería del celular", () => {
   expect(screen.getByAltText(/estadísticas de ventas en escritorio/i)).toBeInTheDocument();
 });
 
-test("presenta una galería responsive y el flujo completo de El Rincón del Vino", () => {
+test("muestra el video solo en la tarjeta de El Rincón del Vino por dispositivo", () => {
   render(<App />);
+  const mobile = screen.getByLabelText(/video de el rincón del vino en iphone/i, { selector: "video" });
+  expect(mobile).toHaveAttribute("src", "/projects/ecommerce/el-rincon-del-vino-flujo-iphone.mp4");
+  expect(mobile).toHaveAttribute("poster", "/projects/ecommerce/iphone-portada-menu.webp");
+  const card = within(mobile.closest(".phone-device"));
+  const play = vi.spyOn(mobile, "play").mockResolvedValue();
+  fireEvent.click(card.getByRole("button", { name: /reproducir demostración/i }));
+  expect(play).toHaveBeenCalledOnce();
+  fireEvent.play(mobile);
+  Object.defineProperty(mobile, "duration", { value: 20, configurable: true });
+  fireEvent.loadedMetadata(mobile);
+  const progress = screen.getByRole("slider", { name: /posición del video/i });
+  fireEvent.change(progress, { target: { value: "9" } });
+  expect(mobile.currentTime).toBe(9);
+  fireEvent.change(progress, { target: { value: "3" } });
+  expect(mobile.currentTime).toBe(3);
+  expect(screen.getByRole("button", { name: /pausar demostración/i })).toBeVisible();
+  fireEvent.pause(mobile);
+  expect(progress).not.toBeInTheDocument();
+  fireEvent.play(mobile);
+  fireEvent.ended(mobile);
+  expect(mobile).not.toBeInTheDocument();
+  expect(screen.getByLabelText(/video de el rincón del vino en iphone/i, { selector: "video" }))
+    .toHaveAttribute("poster", "/projects/ecommerce/iphone-portada-menu.webp");
+  expect(card.getByRole("button", { name: /reproducir demostración/i })).toBeVisible();
+  play.mockRestore();
+  fireEvent.click(screen.getByRole("button", { name: /ver imagen siguiente de el rincón del vino/i }));
+  expect(screen.getByAltText(/catálogo de vinos en iphone/i)).toBeInTheDocument();
 
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: /ver imagen siguiente de el rincón del vino/i,
-    }),
-  );
-  expect(
-    screen.getByAltText(/carrito desplegable.+iphone 12 pro/i),
-  ).toBeInTheDocument();
-
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: /ver caso completo de el rincón del vino/i,
-    }),
-  );
-  expect(screen.getByAltText(/página principal de el rincón del vino/i)).toBeInTheDocument();
-
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: /ver imagen 10 de el rincón del vino/i,
-    }),
-  );
-  expect(screen.getByAltText(/historial de compras de el rincón del vino/i)).toBeInTheDocument();
-
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: /ver imagen 11 de el rincón del vino/i,
-    }),
-  );
-  expect(screen.getByAltText(/control de consumo responsable/i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /ver caso completo de el rincón del vino/i }));
+  const dialog = within(screen.getByRole("dialog"));
+  expect(dialog.queryByLabelText(/video de el rinc.n del vino/i)).not.toBeInTheDocument();
+  fireEvent.click(dialog.getByRole("button", { name: /ver imagen 6 de el rincón del vino/i }));
+  expect(dialog.getByAltText(/historial de compras en escritorio/i)).toBeInTheDocument();
 });

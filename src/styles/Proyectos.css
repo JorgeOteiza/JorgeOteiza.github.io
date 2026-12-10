@@ -553,7 +553,7 @@ button.repositorios-target {
   height: 100%;
   display: block;
   object-fit: contain;
-  object-position: center top;
+  object-position: center;
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
 }
 
@@ -671,6 +671,7 @@ button.repositorios-target {
 
 .project-thumbnails {
   display: flex;
+  justify-content: safe center;
   gap: 10px;
   overflow-x: auto;
   padding: 4px 2px 6px;
@@ -2409,10 +2410,88 @@ body.modal-open {
 }
 
 .desktop-card-monitor .card-demo-video,
-.tablet-card-screen .card-demo-video {
+.tablet-card-screen .card-demo-video,
+.phone-project-native .card-demo-video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #071418;
+}
+
+.phone-project-native .card-demo-video {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.card-demo-play {
+  position: absolute;
+  z-index: 3;
+  top: 29%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.card-demo-play i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(7, 20, 24, 0.6);
+}
+
+.card-demo-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.phone-project-native .phone-media-playing {
+  touch-action: auto;
+}
+
+.phone-project-native .phone-media-playing::after,
+.phone-project-native .phone-screen:has(.phone-media-playing) .phone-content,
+.phone-project-native .phone-media-playing .phone-gallery-control,
+.phone-project-native .phone-media-playing .phone-gallery-dots {
+  display: none;
+}
+
+.card-demo-controls {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 22px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.card-demo-controls button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 0;
+  color: #fff;
+  background: transparent;
+}
+
+.card-demo-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  color-scheme: dark;
+  accent-color: #fff;
+  touch-action: none;
 }

@@ -55,6 +55,11 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [playingVideo, setPlayingVideo] = useState(null);
+  const [videoReplay, setVideoReplay] = useState(0);
+  const [videoTime, setVideoTime] = useState(0);
+  const [videoDuration, setVideoDuration] = useState(0);
+  const videoRef = useRef(null);
   const pointerStart = useRef(null);
   const slides = proyecto.phoneMedia?.length
     ? proyecto.phoneMedia
@@ -63,17 +68,25 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
     : [{ src: proyecto.imagen, alt: proyecto.alt }];
   const hasMultipleSlides = slides.length > 1;
   const currentSlide = slides[activeSlide];
+  const inlineDemo = currentSlide.device === "phone" && currentSlide.type === "video";
+  const isPlaying = inlineDemo && playingVideo === currentSlide.src;
+
+  const selectSlide = (next) => {
+    videoRef.current?.pause();
+    setPlayingVideo(null);
+    setActiveSlide(next);
+  };
 
   const showPrevious = () => {
-    setActiveSlide((current) => (current - 1 + slides.length) % slides.length);
+    selectSlide((current) => (current - 1 + slides.length) % slides.length);
   };
 
   const showNext = () => {
-    setActiveSlide((current) => (current + 1) % slides.length);
+    selectSlide((current) => (current + 1) % slides.length);
   };
 
   const handlePointerDown = (event) => {
-    if (event.target.closest("button, video")) return;
+    if (event.target.closest("button, video, input")) return;
 
     pointerStart.current = {
       id: event.pointerId,
@@ -118,7 +131,7 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
     <div
       className={`phone-media ${
         currentSlide.cardFrame === "monitor" ? "phone-media-monitor" : ""
-      } ${isDragging ? "is-dragging" : ""}`}
+      } ${isPlaying ? "phone-media-playing" : ""} ${isDragging ? "is-dragging" : ""}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishPointerDrag}
@@ -127,13 +140,26 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
     >
       {currentSlide.type === "video" ? (
         <video
-          key={currentSlide.src}
+          ref={inlineDemo ? videoRef : null}
+          onPlay={inlineDemo ? () => setPlayingVideo(currentSlide.src) : undefined}
+          onPause={inlineDemo ? () => setPlayingVideo(null) : undefined}
+          onEnded={() => {
+            setPlayingVideo(null);
+            setVideoTime(0);
+            setVideoReplay((replay) => replay + 1);
+          }}
+          key={`${currentSlide.src}-${videoReplay}`}
           className="card-demo-video"
           src={conPublicUrl(currentSlide.src)}
           poster={conPublicUrl(currentSlide.poster)}
           aria-label={currentSlide.alt}
           preload="none"
-          controls
+          onLoadedMetadata={inlineDemo ? (event) => {
+            const { duration } = event.currentTarget;
+            setVideoDuration(Number.isFinite(duration) ? duration : 0);
+          } : undefined}
+          onTimeUpdate={inlineDemo ? (event) => setVideoTime(event.currentTarget.currentTime) : undefined}
+          controls={!inlineDemo}
           playsInline
         />
       ) : currentSlide.cardFrame === "monitor" ? (
@@ -153,6 +179,41 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
           loading={eager ? "eager" : "lazy"}
           draggable="false"
         />
+      )}
+      {isPlaying && (
+        <div className="card-demo-controls">
+          <button type="button" aria-label={t.pauseDemo} onClick={() => videoRef.current?.pause()}>
+            <i className="fa-solid fa-pause" aria-hidden="true" />
+          </button>
+          <input
+            type="range"
+            aria-label={t.demoProgress}
+            min={0}
+            max={videoDuration}
+            step={0.01}
+            value={Math.min(videoTime, videoDuration)}
+            disabled={videoDuration === 0}
+            onChange={(event) => {
+              const time = event.currentTarget.valueAsNumber;
+              if (videoRef.current && Number.isFinite(time)) {
+                videoRef.current.currentTime = time;
+                setVideoTime(time);
+              }
+            }}
+          />
+        </div>
+      )}
+      {inlineDemo && !isPlaying && (
+        <button
+          type="button"
+          className="card-demo-play"
+          aria-label={t.playDemo} title={currentSlide.alt}
+          onClick={() => {
+            videoRef.current?.play()?.catch(() => setPlayingVideo(null));
+          }}
+        >
+          <i className="fa-solid fa-play" aria-hidden="true" />
+        </button>
       )}
       {hasMultipleSlides && (
         <>
@@ -178,7 +239,7 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
                 type="button"
                 className={index === activeSlide ? "active" : ""}
                 key={slide.src}
-                onClick={() => setActiveSlide(index)}
+                onClick={() => selectSlide(index)}
                 aria-label={slide.type === "video" ? slide.alt : t.imageN(index + 1, proyecto.titulo)}
                 aria-current={index === activeSlide ? "true" : undefined}
               ></button>

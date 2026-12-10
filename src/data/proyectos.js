@@ -74,7 +74,7 @@ const minimarketMedia = [
   {
     src: "/projects/minimarket-pos/iphone-05-estadisticas-de-ventas.webp",
     device: "phone",
-    alt: t("Estadísticas de ventas en iPhone", "Sales statistics on iPhone"),
+    alt: t("Evolución de ventas y productos más vendidos en iPhone", "Sales trends and best-selling products on iPhone"),
   },
 ];
 
@@ -89,101 +89,59 @@ const minimarketCardMedia = [
   minimarketMedia[4],
 ];
 
+const ecommerceCover = {
+  src: "/projects/ecommerce/escritorio-01-portada.webp",
+  device: "desktop",
+  alt: t("Página principal de El Rincón del Vino", "El Rincón del Vino home page"),
+};
+
+const ecommerceMobileCatalog = {
+  src: "/projects/ecommerce/iphone-02-catalogo-montes-alpha.webp",
+  device: "phone",
+  alt: t("Catálogo de vinos en iPhone", "Wine catalog on iPhone"),
+};
+
+const ecommerceMobileOrder = {
+  src: "/projects/ecommerce/iphone-04-compra-confirmada.webp",
+  device: "phone",
+  alt: t("Confirmación de compra en iPhone", "Order confirmation on iPhone"),
+};
+
+const ecommerceShipping = {
+  src: "/projects/ecommerce/ipad-03-formulario-envio-demo.webp",
+  device: "tablet",
+  alt: t("Formulario de envío de la compra simulada en iPad", "Demo checkout shipping form on iPad"),
+};
+
+const ecommerceHistory = {
+  src: "/projects/ecommerce/escritorio-05-historial-de-compra.webp",
+  device: "desktop",
+  alt: t("Historial de compras en escritorio", "Order history on desktop"),
+};
+
 const ecommercePhoneMedia = [
   {
-    src: "/projects/ecommerce/iphone-navigation-home.webp",
+    src: "/projects/ecommerce/el-rincon-del-vino-flujo-iphone.mp4",
+    type: "video",
     device: "phone",
-    alt: t(
-      "Menú móvil y portada principal de El Rincón del Vino en iPhone 12 Pro",
-      "El Rincón del Vino mobile menu and home page on iPhone 12 Pro",
-    ),
+    poster: "/projects/ecommerce/iphone-portada-menu.webp",
+    alt: t("Video de El Rincón del Vino en iPhone", "El Rincón del Vino video on iPhone"),
   },
-  {
-    src: "/projects/ecommerce/iphone-cart-menu.webp",
-    device: "phone",
-    alt: t(
-      "Carrito desplegable de El Rincón del Vino en iPhone 12 Pro",
-      "El Rincón del Vino slide-out cart on iPhone 12 Pro",
-    ),
-  },
-  {
-    src: "/projects/ecommerce/iphone-order-success.webp",
-    device: "phone",
-    alt: t(
-      "Confirmación de compra de El Rincón del Vino en iPhone 12 Pro",
-      "El Rincón del Vino order confirmation on iPhone 12 Pro",
-    ),
-  },
+  ecommerceMobileCatalog,
+  ecommerceMobileOrder,
 ];
 
 const ecommerceMedia = [
+  ecommerceCover,
   {
-    src: "/projects/ecommerce/home.webp",
-    alt: t("Página principal de El Rincón del Vino", "El Rincón del Vino home page"),
+    src: "/projects/ecommerce/escritorio-02-catalogo-montes-alpha.webp",
+    device: "desktop",
+    alt: t("Catálogo filtrado de vinos en escritorio", "Filtered wine catalog on desktop"),
   },
-  ecommercePhoneMedia[0],
-  {
-    src: "/projects/ecommerce/ipad-premium-selection.webp",
-    device: "tablet",
-    alt: t(
-      "Selección Premium de El Rincón del Vino en iPad Air",
-      "El Rincón del Vino premium selection on iPad Air",
-    ),
-  },
-  {
-    src: "/projects/ecommerce/favorites.webp",
-    alt: t(
-      "Selección de vinos favoritos de El Rincón del Vino",
-      "Favorite wines in El Rincón del Vino",
-    ),
-  },
-  {
-    src: "/projects/ecommerce/product-detail.webp",
-    alt: t(
-      "Detalle responsive de un vino en El Rincón del Vino",
-      "Responsive wine detail page in El Rincón del Vino",
-    ),
-  },
-  {
-    src: "/projects/ecommerce/tablet-cart.webp",
-    device: "tablet",
-    alt: t(
-      "Carrito y resumen de compra de El Rincón del Vino",
-      "El Rincón del Vino cart and order summary",
-    ),
-  },
-  ecommercePhoneMedia[1],
-  {
-    src: "/projects/ecommerce/payment.webp",
-    alt: t(
-      "Selección de método de pago de El Rincón del Vino",
-      "Payment method selection in El Rincón del Vino",
-    ),
-  },
-  ecommercePhoneMedia[2],
-  {
-    src: "/projects/ecommerce/purchase-history.webp",
-    alt: t(
-      "Historial de compras de El Rincón del Vino",
-      "El Rincón del Vino purchase history",
-    ),
-  },
-  {
-    src: "/projects/ecommerce/ipad-responsible-consumption.webp",
-    device: "tablet",
-    alt: t(
-      "Control de consumo responsable de El Rincón del Vino en iPad Air",
-      "El Rincón del Vino responsible drinking check on iPad Air",
-    ),
-  },
-  {
-    src: "/projects/ecommerce/responsive-catalog-filters.webp",
-    device: "tablet",
-    alt: t(
-      "Catálogo responsive con filtros aplicados en El Rincón del Vino",
-      "Responsive catalog with filters applied in El Rincón del Vino",
-    ),
-  },
+  ecommerceMobileCatalog,
+  ecommerceShipping,
+  ecommerceMobileOrder,
+  ecommerceHistory,
 ];
 
 const travelCalculatorTabletMedia = [
@@ -262,76 +220,60 @@ const travelCalculatorMedia = [
   },
 ];
 
+const authflowSignup = {
+  src: "/projects/authflow/01-registro-escritorio.webp",
+  device: "desktop",
+  alt: t("Registro de AuthFlow en escritorio", "AuthFlow sign-up on desktop"),
+};
+
+const authflowLogin = {
+  src: "/projects/authflow/02-inicio-sesion-iphone.webp",
+  device: "phone",
+  alt: t("Inicio de sesión de AuthFlow en iPhone", "AuthFlow sign-in on iPhone"),
+};
+
+const authflowAccount = {
+  src: "/projects/authflow/03-cuenta-protegida-ipad.webp",
+  device: "tablet",
+  alt: t("Cuenta protegida de AuthFlow en iPad", "Protected AuthFlow account on iPad"),
+};
+
+const authflowRecovery = {
+  src: "/projects/authflow/04-recuperacion-iphone.webp",
+  device: "phone",
+  alt: t("Recuperación de acceso en iPhone", "Account recovery on iPhone"),
+};
+
 const authflowPhoneMedia = [
   {
-    src: "/projects/authflow/iphone-hero.webp",
+    src: "/projects/authflow/authflow-flujo-iphone.mp4",
+    poster: "/projects/authflow/authflow-portada-iphone.webp",
+    type: "video",
     device: "phone",
-    alt: t("Portada de AuthFlow en iPhone 12 Pro", "AuthFlow landing page on iPhone 12 Pro"),
+    alt: t("Video de AuthFlow en iPhone", "AuthFlow video on iPhone"),
   },
-  {
-    src: "/projects/authflow/iphone-signup.webp",
-    device: "phone",
-    alt: t(
-      "Creación de cuenta de AuthFlow en iPhone 12 Pro",
-      "AuthFlow sign-up on iPhone 12 Pro",
-    ),
-  },
+  authflowRecovery,
   {
     src: "/projects/authflow/iphone-profile.webp",
     device: "phone",
-    alt: t(
-      "Perfil protegido de AuthFlow en iPhone 12 Pro",
-      "AuthFlow protected profile on iPhone 12 Pro",
-    ),
+    alt: t("Perfil de AuthFlow en iPhone", "AuthFlow profile on iPhone"),
   },
 ];
 
 const authflowMedia = [
-  {
-    src: "/projects/authflow/desktop-hero.webp",
-    alt: t("Portada de AuthFlow en escritorio", "AuthFlow landing page on desktop"),
-  },
-  {
-    src: "/projects/authflow/desktop-signup.webp",
-    alt: t("Creación de cuenta de AuthFlow en escritorio", "AuthFlow sign-up on desktop"),
-  },
-  {
-    src: "/projects/authflow/ipad-hero.webp",
-    device: "tablet",
-    alt: t(
-      "Portada responsive de AuthFlow en iPad Air",
-      "AuthFlow responsive landing page on iPad Air",
-    ),
-  },
-  {
-    src: "/projects/authflow/ipad-profile.webp",
-    device: "tablet",
-    alt: t(
-      "Perfil y seguridad de cuenta de AuthFlow en iPad Air",
-      "AuthFlow profile and account security on iPad Air",
-    ),
-  },
-  ...authflowPhoneMedia,
+  authflowSignup,
+  authflowLogin,
+  authflowAccount,
+  authflowRecovery,
   {
     src: "/projects/authflow/iphone-email-verified.webp",
     device: "phone",
-    alt: t(
-      "Confirmación de correo verificado en AuthFlow",
-      "Email verified confirmation in AuthFlow",
-    ),
+    alt: t("Correo verificado en AuthFlow", "Verified email in AuthFlow"),
   },
   {
     src: "/projects/authflow/iphone-delete-confirmation.webp",
     device: "phone",
-    alt: t(
-      "Confirmación segura para eliminar una cuenta en AuthFlow",
-      "Secure account deletion confirmation in AuthFlow",
-    ),
-  },
-  {
-    src: "/projects/authflow/iphone-account-deleted.webp",
-    device: "phone",
-    alt: t("Cuenta eliminada correctamente en AuthFlow", "Account successfully deleted in AuthFlow"),
+    alt: t("Confirmación de eliminación de cuenta en AuthFlow", "AuthFlow account deletion confirmation"),
   },
 ];
 
@@ -477,7 +419,7 @@ const proyectos = [
       "Minimarket Manager is in production at a family-run minimarket. The store PC records sales, updates stock and keeps the catalog available offline with Flask and SQLite. When connected, the system syncs data with Supabase, which also authenticates authorized accounts. Those accounts can view and make changes remotely through the admin site hosted on Render.",
     ),
     phoneMedia: minimarketCardMedia,
-    media: [minimarketMedia[1], minimarketMedia[8], minimarketMedia[6], minimarketMedia[4]],
+    media: [minimarketMedia[1], minimarketMedia[8], minimarketMedia[6], minimarketMedia[4], minimarketMedia[9], minimarketMedia[2]],
     detalles: [
       t(
         "Registra ventas y descuenta stock en el PC principal, incluso sin conexión a internet.",
@@ -570,7 +512,7 @@ const proyectos = [
       "Average fuel economy is a starting point. Travel Calculator combines the vehicle’s fuel economy with conditions along each segment and shows how those factors affect the estimate.",
     ),
     phoneMedia: [travelCalculatorVideo, travelCalculatorTabletMedia[2], travelCalculatorAnalysis],
-    media: [travelCalculatorMedia[3], travelCalculatorMedia[8], travelCalculatorTabletMedia[2], travelCalculatorAnalysis],
+    media: [travelCalculatorMedia[3], travelCalculatorMedia[8], travelCalculatorTabletMedia[2], travelCalculatorAnalysis, travelCalculatorMedia[7], travelCalculatorMedia[9]],
     detalles: [
       t(
         "Considera pendientes, elevación, clima, tipo de vía, congestión estimada según el horario, pasajeros, carga y estilo de conducción. No utiliza datos de tráfico en tiempo real.",
@@ -607,17 +549,17 @@ const proyectos = [
     imagen: ecommerceMedia[0].src,
     alt: ecommerceMedia[0].alt,
     resumen: t(
-      "E-commerce full stack de vinos con catálogo, favoritos y compra responsive.",
-      "A full stack wine e-commerce site with a catalog, favorites and a responsive checkout.",
+      "Tienda de vinos chilenos con catálogo filtrable, favoritos y un flujo de compra adaptado a distintos dispositivos.",
+      "Chilean wine shop with a filterable catalog, favorites and a responsive checkout.",
     ),
     repo: "https://github.com/JorgeOteiza/Sitio.Web_E-Comerce-wine",
     rol: t(
-      "Proyecto colaborativo desarrollado junto a un equipo de cuatro personas durante la formación en 4Geeks Academy.",
-      "Collaborative project built with a team of four during the 4Geeks Academy bootcamp.",
+      "Participé en el desarrollo original como parte de un equipo de cuatro personas. Después del bootcamp, lideré la estabilización, el rediseño para distintos tamaños de pantalla y las mejoras en autenticación, flujo de compra y pruebas.",
+      "I helped build the original project in a team of four. After the bootcamp, I led stabilization, the responsive redesign and improvements to authentication, checkout and testing.",
     ),
     enfoque: t(
-      "E-commerce colaborativo realizado durante la formación en 4Geeks Academy para descubrir vinos, filtrar el catálogo, guardar favoritos y completar un flujo de compra desde distintos dispositivos.",
-      "A collaborative e-commerce site built during the 4Geeks Academy bootcamp to discover wines, filter the catalog, save favorites and complete a purchase flow from any device.",
+      "El Rincón del Vino nació como proyecto colaborativo en 4Geeks Academy. La tienda permite explorar vinos chilenos, comparar precios y disponibilidad, guardar favoritos y completar una compra de demostración desde distintos dispositivos.",
+      "El Rincón del Vino began as a collaborative project at 4Geeks Academy. The shop lets visitors explore Chilean wines, compare prices and availability, save favorites and complete a demo purchase across devices.",
     ),
     stack: [
       { area: "Frontend", items: ["React", "JavaScript"] },
@@ -630,34 +572,14 @@ const proyectos = [
     phoneMedia: ecommercePhoneMedia,
     media: ecommerceMedia,
     detalles: [
-      t(
-        "Autenticación y protección de rutas mediante JWT.",
-        "Authentication and route protection with JWT.",
-      ),
-      t(
-        "API REST para usuarios, productos, favoritos y compras.",
-        "REST API for users, products, favorites and purchases.",
-      ),
-      t(
-        "Catálogo con búsqueda, filtros, stock y precios promocionales.",
-        "Catalog with search, filters, stock and promotional prices.",
-      ),
-      t(
-        "Carrito y flujo de compra responsive de principio a fin.",
-        "Responsive cart and end-to-end purchase flow.",
-      ),
-      t(
-        "Gestión de estado y consumo de datos desde React.",
-        "State management and data fetching in React.",
-      ),
-      t(
-        "Desarrollo colaborativo con metodología Kanban.",
-        "Collaborative development using Kanban.",
-      ),
+      t("Busca y filtra vinos por tipo, cepa, categoría y precio.", "Search and filter wines by type, grape variety, category and price."),
+      t("Consulta disponibilidad y precios promocionales, y gestiona favoritos y carrito.", "Check availability and promotional prices, and manage favorites and the cart."),
+      t("Completa una compra de demostración, revisa la confirmación y consulta el historial.", "Complete a demo purchase, review the confirmation and check order history."),
+      t("Accede a los datos de la cuenta mediante una API REST con autenticación JWT.", "Access account data through a REST API with JWT authentication."),
     ],
     aporteTecnico: t(
-      "Flujo de compra responsive conectado a una API REST, con autenticación JWT y persistencia en PostgreSQL para usuarios, productos, favoritos y compras.",
-      "A responsive purchase flow connected to a REST API, with JWT authentication and PostgreSQL persistence for users, products, favorites and purchases.",
+      "Implementé un flujo de compra transaccional en Flask. El servidor recalcula el total con los precios vigentes, comprueba la disponibilidad y registra el pedido y el descuento de stock en una sola transacción. El pago es simulado. La demo confirma el pedido y lo muestra en el historial.",
+      "I implemented a transactional checkout in Flask. The server recalculates the total from current prices, checks availability, and records the order and stock reduction in one transaction. Payment is simulated. The demo confirms the order and shows it in the purchase history.",
     ),
     tecnologias: ["figma", "javascript", "react", "python", "flask", "postgres", "sqlalchemy", "jwt"],
     tecnologiasTarjeta: ["react", "flask", "postgres"],
@@ -669,8 +591,8 @@ const proyectos = [
       "Proyecto de práctica · Seguridad · Full stack",
       "Practice project · Security · Full stack",
     ),
-    imagen: authflowPhoneMedia[0].src,
-    alt: authflowPhoneMedia[0].alt,
+    imagen: authflowSignup.src,
+    alt: authflowSignup.alt,
     resumen: t(
       "Proyecto de práctica full stack de autenticación con sesiones JWT en cookies HttpOnly, verificación de correo y gestión de cuentas.",
       "A full stack authentication practice project with JWT sessions in HttpOnly cookies, email verification and account management.",
@@ -806,7 +728,29 @@ const proyectos = [
       "Aplicación web interactiva que transforma los datos de SWAPI en un archivo galáctico visual y responsive, con navegación por categorías, catálogos paginados, fichas detalladas y una colección de favoritos persistente.",
       "An interactive web app that turns SWAPI data into a visual, responsive galactic archive, with category navigation, paginated catalogs, detail pages and a persistent favorites collection.",
     ),
-    media: starWarsMedia,
+    media: [
+      starWarsMedia[0],
+      starWarsMedia[2],
+      starWarsMedia[3],
+      {
+        src: "/projects/star-wars-blog/desktop-yoda-favorites.webp",
+        alt: t("Yoda guardado en la colección de favoritos", "Yoda saved to the favorites collection"),
+      },
+      {
+        src: "/projects/star-wars-blog/tablet-planets.webp",
+        device: "tablet",
+        alt: t("Catálogo de planetas en iPad", "Planet catalog on iPad"),
+      },
+      starWarsMedia[7],
+      {
+        src: "/projects/star-wars-blog/star-wars-blog-flujo-escritorio.mp4",
+        poster: "/projects/star-wars-blog/desktop-video-poster.webp",
+        type: "video",
+        device: "desktop",
+        alt: t("Video del Archivo Galáctico en escritorio", "Galactic Archive video on desktop"),
+        caption: t("Del catálogo de personajes a la ficha de Yoda y su colección de favoritos", "From the character catalog to Yoda’s profile and the favorites collection"),
+      },
+    ],
     detalles: [
       t(
         "Explora personajes, vehículos y planetas de Star Wars.",
@@ -864,8 +808,8 @@ const proyectos = [
       "A web app to shorten links, generate QR codes and check usage statistics.",
     ),
     repo: "https://github.com/JorgeOteiza/Short-url",
-    demo: "https://short-url-cl.onrender.com/",
-    apiDocs: "https://short-url-cl.onrender.com/docs",
+    demo: "https://short.jacou.cl/",
+    apiDocs: "https://short.jacou.cl/docs",
     rol: t(
       "Desarrollo full stack: diseño responsive, construcción de la API, persistencia de datos y despliegue en producción.",
       "Full stack development: responsive design, API development, data persistence and production deployment.",
@@ -874,7 +818,7 @@ const proyectos = [
       "Aplicación full stack con FastAPI y React que permite crear enlaces cortos, compartirlos mediante códigos QR y registrar sus visitas.",
       "A full stack app built with FastAPI and React to create short links, share them as QR codes and track their visits.",
     ),
-    media: shortUrlMedia,
+    media: [shortUrlMedia[0], shortUrlMedia[1], shortUrlMedia[2], shortUrlMedia[3], shortUrlMedia[4], shortUrlMedia[6]],
     detalles: [
       t("Creación y redirección de enlaces cortos.", "Short link creation and redirection."),
       t("Generación y descarga de códigos QR.", "QR code generation and download."),

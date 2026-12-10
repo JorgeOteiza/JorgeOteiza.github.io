@@ -1,10 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
 
 test("presenta AuthFlow como caso de seguridad full stack y muestra su galería responsive", () => {
   render(<App />);
 
-  const hero = screen.getByAltText(/portada de authflow en iphone 12 pro/i);
+  const hero = screen.getByLabelText(/video de authflow en iphone/i, { selector: "video" });
+  expect(hero).toHaveAttribute("poster", "/projects/authflow/authflow-portada-iphone.webp");
   expect(hero.closest(".phone-device")).toBeInTheDocument();
 
   fireEvent.click(
@@ -13,7 +14,7 @@ test("presenta AuthFlow como caso de seguridad full stack y muestra su galería 
     }),
   );
   expect(
-    screen.getByAltText(/creación de cuenta de authflow en iphone 12 pro/i),
+    screen.getByAltText(/recuperación de acceso en iphone/i),
   ).toBeInTheDocument();
 
   fireEvent.click(
@@ -25,6 +26,9 @@ test("presenta AuthFlow como caso de seguridad full stack y muestra su galería 
   expect(
     screen.getByRole("heading", { name: "AuthFlow", level: 2 }),
   ).toBeInTheDocument();
+  const dialog = within(screen.getByRole("dialog"));
+  expect(dialog.getByAltText(/registro de authflow en escritorio/i)).toBeInTheDocument();
+  expect(dialog.queryByLabelText(/video de authflow/i)).not.toBeInTheDocument();
   expect(screen.getByText("Calidad y validación")).toBeInTheDocument();
   expect(screen.getByText("Origen del proyecto")).toBeInTheDocument();
   const repoLinks = screen.getAllByRole("link", { name: /ver repositorio/i });

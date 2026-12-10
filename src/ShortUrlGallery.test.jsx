@@ -12,11 +12,11 @@ test("presenta Short URL como aplicación full stack y conserva su galería resp
   expect(
     screen
       .getAllByRole("link", { name: /ver aplicación/i })
-      .some((link) => link.getAttribute("href") === "https://short-url-cl.onrender.com/"),
+      .some((link) => link.getAttribute("href") === "https://short.jacou.cl/"),
   ).toBe(true);
   expect(
     screen.getByRole("link", { name: /ver documentación api/i }),
-  ).toHaveAttribute("href", "https://short-url-cl.onrender.com/docs");
+  ).toHaveAttribute("href", "https://short.jacou.cl/docs");
 
   fireEvent.click(
     screen.getByRole("button", { name: /ver imagen 4 de short url/i }),
@@ -29,6 +29,6 @@ test("presenta Short URL como aplicación full stack y conserva su galería resp
     screen.getByRole("button", { name: /ver imagen 6 de short url/i }),
   );
   expect(
-    screen.getByAltText(/vista inicial responsive de short url en iphone/i),
+    screen.getByAltText(/código qr generado por short url en iphone/i),
   ).toBeInTheDocument();
 });
