@@ -919,6 +919,13 @@ const Proyectos = () => {
                 </div>
               )}
 
+              {proyectoActivo.metodoTrabajo && (
+                <div className="project-context-block">
+                  <h3>{t.workMethod}</h3>
+                  <p>{proyectoActivo.metodoTrabajo}</p>
+                </div>
+              )}
+
               {proyectoActivo.origenProyecto && (
                 <div className="project-context-block">
                   <h3>{t.origin}</h3>

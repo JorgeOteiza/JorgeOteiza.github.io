@@ -479,6 +479,10 @@ const proyectos = [
       "Preparé la instalación en Windows 10 con un catálogo recuperado de más de 1.000 productos. Excluí las ventas ficticias de las pruebas. Al probar la aplicación en el PC del negocio, detecté lentitud al desplazar la tabla de Productos. Reduje el trabajo de la interfaz durante el desplazamiento y comprobé la mejora en ese mismo equipo.",
       "I prepared the Windows 10 installation with a recovered catalog of more than 1,000 products and excluded the mock sales used during testing. While testing on the store PC, I found that the Products table scrolled slowly. I reduced the work the interface does while scrolling and verified the improvement on the same PC.",
     ),
+    metodoTrabajo: t(
+      "Usé Codex y ChatGPT para diagnosticar problemas, preparar cambios y revisar pruebas. Contrasté los hallazgos de arquitectura, QA y seguridad. Después del ajuste de rendimiento, comprobé personalmente que la tabla de Productos se desplazaba con mayor fluidez en el PC del negocio.",
+      "I used Codex and ChatGPT to diagnose issues, prepare changes and review tests. I compared findings from architecture, QA and security reviews. After the performance change, I personally verified that the Products table scrolled more smoothly on the store PC.",
+    ),
     origenProyecto: t(
       "Nació para cubrir la operación diaria de un minimarket real desde un PC. La necesidad de administrar el negocio a distancia impulsó su evolución hacia una solución local con servicios remotos, cuidando que la interfaz siguiera siendo clara para personas no técnicas.",
       "It was born to support the daily operation of a real minimarket from a single PC. The need to manage the business remotely drove its evolution into a local-first solution with remote services, while keeping the interface clear for non-technical people.",
@@ -538,6 +542,10 @@ const proyectos = [
     calidadValidacion: t(
       "Las pruebas de backend cubren el cálculo, los vehículos personalizados y la autenticación. En el navegador, los escenarios automatizados se ejecutan bajo demanda y comprueban el cálculo como invitado y la recuperación ante una sesión vencida. Algunos escenarios simulan la API y los servicios externos para comprobar el comportamiento de la interfaz.",
       "Backend tests cover calculations, custom vehicles, and authentication. On-demand automated browser scenarios check guest calculations and recovery after a session expires. Some scenarios mock the API and external services to verify how the interface responds.",
+    ),
+    metodoTrabajo: t(
+      "Definí instrucciones compartidas en AGENTS.md y coordiné agentes en conversaciones separadas para diseño e implementación, validación de entregas y revisión de seguridad. Pedí evidencia reproducible y conservé la aprobación de los despliegues. En la demo, verifiqué la carga del mapa real de LocationIQ y usé clima y elevación simulados para el cálculo local.",
+      "I defined shared instructions in AGENTS.md and coordinated agents in separate conversations for design and implementation, release validation and security review. I asked for reproducible evidence and retained deployment approval. In the demo, I verified that the live LocationIQ map loaded and used simulated weather and elevation data for local calculations.",
     ),
     origenProyecto: t(
       "La idea nació al planificar mis propios viajes. Quería estimar cuánto gastaría en combustible, pero las calculadoras que encontré se quedaban en la distancia y un consumo promedio. Por eso construí una herramienta que incorpora el rendimiento del vehículo, los pasajeros, el peso adicional y las condiciones de la ruta, y que muestra cómo esos factores influyen en la estimación.",

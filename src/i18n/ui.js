@@ -70,6 +70,7 @@ const ui = {
       role: "Rol",
       stack: "Stack",
       solves: "Qué resuelve",
+      workMethod: "Método de trabajo",
       technicalHighlight: "Aporte técnico destacado",
       quality: "Calidad y validación",
       origin: "Origen del proyecto",
@@ -94,7 +95,7 @@ const ui = {
       lead: "Me gusta convertir problemas cotidianos en productos claros, rápidos y fáciles de usar.",
       paragraphs: [
         "Soy desarrollador full stack y trabajo principalmente con React, Flask y FastAPI. Diseño interfaces, construyo APIs REST y modelo datos con PostgreSQL y SQLite para resolver necesidades reales. Me interesa construir productos completos, conectando la experiencia de usuario, la lógica de negocio y los datos.",
-        "Uso asistentes de IA como apoyo al desarrollo: defino el contexto y los requisitos, reviso el código generado y valido cómo se integra y funciona dentro del proyecto.",
+        "Uso agentes de IA para apoyar la implementación, las pruebas y la revisión de seguridad. Defino el alcance de cada rol, reviso sus hallazgos y decido qué incorporar según la evidencia del código y de las pruebas.",
         "Minimarket Manager resume mi forma de trabajar: entender la operación de un negocio real y construir una solución que permita seguir vendiendo sin internet, con sincronización y administración remota cuando hay conexión.",
         "También trabajo con autenticación, pruebas automatizadas, contenedores y despliegues en producción. Busco mi primera oportunidad profesional en desarrollo de software, dentro de un equipo donde pueda aportar, aprender y seguir creciendo.",
       ],
@@ -188,6 +189,7 @@ const ui = {
       role: "Role",
       stack: "Stack",
       solves: "What it solves",
+      workMethod: "How I worked",
       technicalHighlight: "Technical highlight",
       quality: "Quality and testing",
       origin: "Project origin",
@@ -212,7 +214,7 @@ const ui = {
       lead: "I enjoy turning everyday problems into clear, fast and easy-to-use products.",
       paragraphs: [
         "I'm a full stack developer working mainly with React, Flask and FastAPI. I design interfaces, build REST APIs and model data with PostgreSQL and SQLite to solve real needs. I'm interested in building complete products that connect user experience, business logic and data.",
-        "I use AI assistants to support my work: I define the context and requirements, review the generated code and validate how it integrates and behaves within the project.",
+        "I use AI agents to support implementation, testing and security review. I define the scope of each role, review their findings and decide what to incorporate based on evidence from the code and tests.",
         "Minimarket Manager sums up how I work: understanding how a real business operates and building a solution that keeps sales running without internet, with sync and remote management whenever there's a connection.",
         "I also work with authentication, automated testing, containers and production deployments. I'm looking for my first professional role in software development, on a team where I can contribute, learn and keep growing.",
       ],
