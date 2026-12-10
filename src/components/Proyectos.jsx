@@ -73,7 +73,7 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
   };
 
   const handlePointerDown = (event) => {
-    if (event.target.closest("button")) return;
+    if (event.target.closest("button, video")) return;
 
     pointerStart.current = {
       id: event.pointerId,
@@ -125,7 +125,18 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
       onPointerCancel={cancelPointerDrag}
       style={{ "--phone-drag-offset": `${dragOffset}px` }}
     >
-      {currentSlide.cardFrame === "monitor" ? (
+      {currentSlide.type === "video" ? (
+        <video
+          key={currentSlide.src}
+          className="card-demo-video"
+          src={conPublicUrl(currentSlide.src)}
+          poster={conPublicUrl(currentSlide.poster)}
+          aria-label={currentSlide.alt}
+          preload="none"
+          controls
+          playsInline
+        />
+      ) : currentSlide.cardFrame === "monitor" ? (
         <div className="phone-monitor-preview" key={currentSlide.src}>
           <img
             src={conPublicUrl(currentSlide.src)}
@@ -168,7 +179,7 @@ const PhoneMediaCarousel = ({ proyecto, eager = false, t }) => {
                 className={index === activeSlide ? "active" : ""}
                 key={slide.src}
                 onClick={() => setActiveSlide(index)}
-                aria-label={t.imageN(index + 1, proyecto.titulo)}
+                aria-label={slide.type === "video" ? slide.alt : t.imageN(index + 1, proyecto.titulo)}
                 aria-current={index === activeSlide ? "true" : undefined}
               ></button>
             ))}
@@ -290,7 +301,7 @@ const Proyectos = () => {
   }, [mediaActiva, proyectoActivoId]);
 
   const iniciarArrastreModal = (event) => {
-    if (event.target.closest("button") || !proyectoActivo?.media?.length) return;
+    if (event.target.closest("button, video") || !proyectoActivo?.media?.length) return;
     modalPointerStart.current = { id: event.pointerId, x: event.clientX };
     setIsModalDragging(true);
     event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -467,11 +478,13 @@ const Proyectos = () => {
                   </div>
                   <h3>{proyecto.titulo}</h3>
                   <p>{proyecto.resumen}</p>
-                  <div className="phone-tags" aria-label={t.mainTech}>
-                    {(proyecto.tecnologiasTarjeta || proyecto.tecnologias.slice(0, 3)).map((tecnologia) => (
-                      <span key={tecnologia}>{nombresTecnologias[tecnologia]}</span>
-                    ))}
-                  </div>
+                  {!proyecto.ocultarTecnologias && (
+                    <div className="phone-tags" aria-label={t.mainTech}>
+                      {(proyecto.tecnologiasTarjeta || proyecto.tecnologias.slice(0, 3)).map((tecnologia) => (
+                        <span key={tecnologia}>{nombresTecnologias[tecnologia]}</span>
+                      ))}
+                    </div>
+                  )}
                   <div className="tablet-card-actions">
                     <button
                       type="button"
@@ -646,7 +659,15 @@ const Proyectos = () => {
                     </div>
                     <div className="project-monitor-display">
                       {mediaSeleccionada?.type === "video" ? (
-                        <video src={mediaSeleccionada.src} controls playsInline />
+                        <video
+                          key={mediaSeleccionada.src}
+                          src={conPublicUrl(mediaSeleccionada.src)}
+                          poster={mediaSeleccionada.poster ? conPublicUrl(mediaSeleccionada.poster) : undefined}
+                          aria-label={mediaSeleccionada.alt}
+                          preload="metadata"
+                          controls
+                          playsInline
+                        />
                       ) : (
                         <img
                           key={mediaSeleccionada?.src || proyectoActivo.imagen}
@@ -722,9 +743,12 @@ const Proyectos = () => {
                         setMediaActiva(index);
                       }}
                       aria-current={index === mediaActiva ? "true" : undefined}
-                      aria-label={t.imageN(index + 1, proyectoActivo.titulo)}
+                      aria-label={item.type === "video" ? item.alt : t.imageN(index + 1, proyectoActivo.titulo)}
                     >
-                      <img src={conPublicUrl(item.src)} alt="" loading="lazy" draggable="false" />
+                      <img src={conPublicUrl(item.poster || item.src)} alt="" loading="lazy" draggable="false" />
+                      {item.type === "video" && (
+                        <i className="fa-solid fa-circle-play project-thumbnail-play" aria-hidden="true" />
+                      )}
                     </button>
                   ))}
                 </div>
@@ -780,12 +804,12 @@ const Proyectos = () => {
                 </div>
               )}
 
-              <div className={`project-meta ${proyectoActivo.stack ? "role-only" : ""}`}>
+              <div className={`project-meta ${(proyectoActivo.stack || proyectoActivo.ocultarTecnologias) ? "role-only" : ""}`}>
                 <div>
-                  <span>{t.role}</span>
+                  <span>{t.role}</span>{" "}
                   <strong>{proyectoActivo.rol}</strong>
                 </div>
-                {!proyectoActivo.stack && (
+                {!proyectoActivo.stack && !proyectoActivo.ocultarTecnologias && (
                   <div>
                     <span>{t.stack}</span>
                     <strong>

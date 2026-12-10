@@ -103,7 +103,7 @@ const ui = {
         },
         {
           title: "Diseñar la arquitectura",
-          text: "Conecto interfaz, API, datos y reglas de negocio como un solo producto.",
+          text: "Conecto interfaz, API, datos y reglas de negocio como un solo producto. En Minimarket Manager usé asistentes de IA para contrastar alternativas y apoyar el diagnóstico, y complementé ese trabajo con revisiones independientes de arquitectura, calidad y seguridad, mientras yo tomé las decisiones y validé la aplicación en el PC del negocio.",
         },
         {
           title: "Probar e iterar",
@@ -218,7 +218,7 @@ const ui = {
         },
         {
           title: "Design the architecture",
-          text: "I connect interface, API, data and business rules as a single product.",
+          text: "I connect interface, API, data and business rules as a single product. For Minimarket Manager, I used AI assistants to compare options and help diagnose issues, alongside independent reviews of architecture, quality and security, while I made the decisions and tested the app on the store PC.",
         },
         {
           title: "Test and iterate",

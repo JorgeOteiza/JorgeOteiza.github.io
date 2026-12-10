@@ -109,7 +109,7 @@ test("distingue el origen independiente y colaborativo de los proyectos", () => 
 
   fireEvent.keyDown(window, { key: "Escape" });
   expect(
-    screen.getByText(/aplicación personal full stack con una versión publicada/i),
+    screen.getByText(/estima el gasto en combustible sin registrarte/i),
   ).toBeInTheDocument();
 });
 
@@ -122,14 +122,14 @@ test("no expone repositorios privados y aclara el estado publicado de Travel Cal
     }),
   );
   expect(
-    screen.getByText(/no todas las mejoras locales descritas están integradas/i),
+    screen.getByText(/usa «ver aplicación» para probar la versión pública/i),
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("link", { name: /ver repositorio/i }),
   ).not.toBeInTheDocument();
   expect(
     screen.getAllByRole("link", { name: /ver aplicación/i }).some(
-      (link) => link.getAttribute("href") === "https://travel-calculator-44v.pages.dev/",
+      (link) => link.getAttribute("href") === "https://travelcalculator.jacou.cl/",
     ),
   ).toBe(true);
 
@@ -180,51 +180,52 @@ test("muestra las capturas adicionales en el proyecto correcto", () => {
 test("separa la galería breve y el detalle completo de Minimarket Manager", () => {
   render(<App />);
 
+  expect(screen.getByLabelText(/video de minimarket manager/i, { selector: "video" })).toHaveAttribute("controls");
+
   fireEvent.click(
     screen.getByRole("button", {
       name: /ver imagen siguiente de minimarket manager/i,
     }),
   );
-  expect(screen.getByAltText(/punto de venta de minimarket manager/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/detalle de la venta en el reporte en escritorio/i)).toBeInTheDocument();
 
   fireEvent.click(
     screen.getByRole("button", {
       name: /ver caso completo de minimarket manager/i,
     }),
   );
+  expect(screen.getByRole("dialog").querySelector("video")).toBeNull();
   fireEvent.keyDown(window, { key: "ArrowRight" });
   expect(
-    within(screen.getByRole("dialog")).getByAltText(/punto de venta de minimarket manager/i),
+    within(screen.getByRole("dialog")).getByAltText(/gestión de productos desde iphone/i),
   ).toBeInTheDocument();
 
   fireEvent.keyDown(window, { key: "ArrowLeft" });
   expect(
-    screen.getByAltText(/dashboard de estadísticas y resumen comercial/i),
+    screen.getByAltText(/carrito con productos y total/i),
   ).toBeInTheDocument();
 
   fireEvent.click(
-    screen.getByRole("button", {
-      name: /ver imagen 10 de minimarket manager/i,
+    within(screen.getByRole("dialog")).getByRole("button", {
+      name: /ver imagen 3 de minimarket manager/i,
     }),
   );
 
   expect(
-    screen.getByAltText(/reposición de sacos y paquetes con el estado de sincronización/i),
+    screen.getByAltText(/detalle de la venta en el reporte en ipad/i),
   ).toBeInTheDocument();
   expect(document.querySelector(".project-preview-tablet")).toBeInTheDocument();
-  expect(screen.getByText(/administración remota · reposición y estado/i)).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole("button", { name: /ver imagen 9 de minimarket manager/i }));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /ver imagen 2 de minimarket manager/i }));
   expect(document.querySelector(".project-preview-phone")).toBeInTheDocument();
-  expect(screen.getByAltText(/minimarket manager desde celular/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/gestión de productos desde iphone/i)).toBeInTheDocument();
 });
 
 test("permite arrastrar con el mouse la galería del celular", () => {
   render(<App />);
 
-  const firstImage = screen.getByAltText(
-    /dashboard de estadísticas y resumen comercial/i,
-  );
+  fireEvent.click(screen.getByRole("button", { name: /ver imagen siguiente de minimarket manager/i }));
+  const firstImage = screen.getByAltText(/detalle de la venta en el reporte en escritorio/i);
   const carousel = firstImage.closest(".phone-media");
 
   const dispatchPointer = (type, clientX) => {
@@ -240,7 +241,7 @@ test("permite arrastrar con el mouse la galería del celular", () => {
   dispatchPointer("pointermove", 90);
   dispatchPointer("pointerup", 90);
 
-  expect(screen.getByAltText(/punto de venta de minimarket manager/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/estadísticas de ventas en escritorio/i)).toBeInTheDocument();
 });
 
 test("presenta una galería responsive y el flujo completo de El Rincón del Vino", () => {

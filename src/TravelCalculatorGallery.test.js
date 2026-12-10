@@ -1,29 +1,29 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
 
 test("presenta Travel Calculator en tablet y conserva sus vistas responsive", () => {
   render(<App />);
 
-  const hero = screen.getByAltText(/portada responsive de travel calculator/i);
-  expect(hero.closest(".tablet-card-device")).toBeInTheDocument();
+  const cardVideo = screen.getByLabelText(/video de travel calculator/i, { selector: "video" });
+  expect(cardVideo.closest(".tablet-card-device")).toBeInTheDocument();
+  expect(cardVideo).toHaveAttribute("controls");
 
   fireEvent.click(
     screen.getByRole("button", {
       name: /ver imagen siguiente de travel calculator/i,
     }),
   );
-  expect(
-    screen.getByAltText(/calculadora de ruta con formulario y mapa/i),
-  ).toBeInTheDocument();
+  expect(screen.getByAltText(/resultado de costo y consumo de travel calculator en ipad/i)).toBeInTheDocument();
 
   fireEvent.click(
     screen.getByRole("button", {
       name: /ver caso completo de travel calculator/i,
     }),
   );
-  expect(
-    screen.getByAltText(/portada responsive de travel calculator/i),
-  ).toBeInTheDocument();
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByAltText(/mapa y calculadora en escritorio/i)).toBeInTheDocument();
+  expect(dialog.querySelector("video")).not.toBeInTheDocument();
+  expect(dialog.textContent).not.toMatch(/React|Flask|Playwright|PostgreSQL/);
 
   const segundaMiniatura = screen
     .getAllByRole("button", {
@@ -34,11 +34,11 @@ test("presenta Travel Calculator en tablet y conserva sus vistas responsive", ()
   expect(segundaMiniatura).toHaveAttribute("aria-current", "true");
 
   fireEvent.click(
-    screen.getByRole("button", {
-      name: /ver imagen 13 de travel calculator/i,
+    within(dialog).getByRole("button", {
+      name: /ver imagen 2 de travel calculator/i,
     }),
   );
   expect(
-    screen.getByAltText(/historial de travel calculator en iphone/i),
+    screen.getByAltText(/formulario con los datos del viaje en iphone/i),
   ).toBeInTheDocument();
 });

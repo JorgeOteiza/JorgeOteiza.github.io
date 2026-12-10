@@ -35,7 +35,7 @@ test("cambia todo el portafolio al inglés y recuerda la preferencia", () => {
   expect(within(dialog).getByText(/independent full stack development/i)).toBeInTheDocument();
   expect(within(dialog).getByText(/private repository/i)).toBeInTheDocument();
   expect(
-    within(dialog).getByAltText(/minimarket manager statistics dashboard/i),
+    within(dialog).getByAltText(/cart with products and sale total on desktop/i),
   ).toBeInTheDocument();
 
   fireEvent.keyDown(window, { key: "Escape" });

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
 
 const dispatchPointer = (target, type, clientX) => {
@@ -29,7 +29,7 @@ test("permite deslizar la imagen grande y la tira de miniaturas", () => {
   dispatchPointer(featuredMedia, "pointerdown", 220);
   dispatchPointer(featuredMedia, "pointermove", 110);
   dispatchPointer(featuredMedia, "pointerup", 110);
-  expect(screen.getByAltText(/punto de venta de minimarket manager/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/gestión de productos desde iphone/i)).toBeInTheDocument();
 
   Object.defineProperty(thumbnails, "scrollLeft", { value: 0, writable: true });
   dispatchPointer(thumbnails, "pointerdown", 180);
@@ -69,15 +69,15 @@ test("permite tocar miniaturas de vistas tablet y teléfono", () => {
 
   const tabletThumbnail = screen
     .getAllByRole("button", {
-      name: /ver imagen 2 de travel calculator/i,
+      name: /ver imagen 3 de travel calculator/i,
     })
     .find((button) => button.querySelector("img"));
   dispatchPointer(tabletThumbnail, "pointerdown", 120);
   dispatchPointer(tabletThumbnail, "pointerup", 120);
   expect(tabletThumbnail).toHaveAttribute("aria-current", "true");
 
-  const phoneThumbnail = screen.getByRole("button", {
-    name: /ver imagen 13 de travel calculator/i,
+  const phoneThumbnail = within(screen.getByRole("dialog")).getByRole("button", {
+    name: /ver imagen 2 de travel calculator/i,
   });
   dispatchPointer(phoneThumbnail, "pointerdown", 120);
   dispatchPointer(phoneThumbnail, "pointerup", 120);

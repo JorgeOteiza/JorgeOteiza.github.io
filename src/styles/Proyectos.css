@@ -2406,3 +2406,26 @@ body.modal-open {
     animation: none;
   }
 }
+
+.project-thumbnails button:has(.project-thumbnail-play) {
+  position: relative;
+}
+
+.project-thumbnail-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.45rem;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+
+.desktop-card-monitor .card-demo-video,
+.tablet-card-screen .card-demo-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #071418;
+}

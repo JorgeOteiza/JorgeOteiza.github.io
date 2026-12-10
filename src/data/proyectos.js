@@ -27,120 +27,67 @@ export const nombresTecnologias = {
 
 const minimarketMedia = [
   {
-    src: "/projects/minimarket-pos/estadisticas-resumen.webp",
-    alt: t(
-      "Dashboard de estadísticas y resumen comercial de Minimarket Manager",
-      "Minimarket Manager statistics dashboard and sales summary",
-    ),
-    caption: t(
-      "Administración local · Resumen comercial y evolución de ventas",
-      "Local admin · Sales summary and revenue trend",
-    ),
+    src: "/projects/minimarket-pos/escritorio-01-entrada-punto-de-venta.webp",
+    device: "desktop",
+    alt: t("Punto de venta listo para cobrar en escritorio", "Checkout ready for a sale on desktop"),
   },
   {
-    src: "/projects/minimarket-pos/caja-carrito.webp",
-    alt: t(
-      "Punto de venta de Minimarket Manager con productos en el carrito",
-      "Minimarket Manager point of sale with products in the cart",
-    ),
-    caption: t(
-      "POS local · Venta preparada en la caja con operación offline",
-      "Local POS · Sale ready at the checkout, working offline",
-    ),
+    src: "/projects/minimarket-pos/escritorio-02-carrito-y-total.webp",
+    device: "desktop",
+    alt: t("Carrito con productos y total de la venta en escritorio", "Cart with products and sale total on desktop"),
   },
   {
-    src: "/projects/minimarket-pos/lista-productos.webp",
-    alt: t(
-      "Listado y búsqueda de productos en Minimarket Manager",
-      "Product list and search in Minimarket Manager",
-    ),
-    caption: t(
-      "Administración local · Búsqueda, precios y estados del inventario",
-      "Local admin · Search, prices and inventory status",
-    ),
+    src: "/projects/minimarket-pos/escritorio-03-venta-registrada.webp",
+    device: "desktop",
+    alt: t("Confirmación de venta registrada en escritorio", "Sale recorded confirmation on desktop"),
   },
   {
-    src: "/projects/minimarket-pos/edicion-producto.webp",
-    alt: t(
-      "Edición de costos, precios y margen de un producto en Minimarket Manager",
-      "Editing a product's cost, price and margin in Minimarket Manager",
-    ),
-    caption: t(
-      "Administración local · Edición de costos, precios y margen",
-      "Local admin · Editing cost, price and margin",
-    ),
+    src: "/projects/minimarket-pos/escritorio-04-detalle-de-la-venta.webp",
+    device: "desktop",
+    alt: t("Detalle de la venta en el reporte en escritorio", "Sale details in the report on desktop"),
   },
   {
-    src: "/projects/minimarket-pos/reposicion-sacos-paquetes.webp",
-    alt: t(
-      "Registro de reposición de sacos y paquetes",
-      "Restocking log for bulk sacks and packages",
-    ),
-    caption: t(
-      "Administración local · Reposición y precios de venta a granel",
-      "Local admin · Restocking and bulk selling prices",
-    ),
+    src: "/projects/minimarket-pos/escritorio-05-estadisticas-de-ventas.webp",
+    device: "desktop",
+    alt: t("Estadísticas de ventas en escritorio", "Sales statistics on desktop"),
   },
   {
-    src: "/projects/minimarket-pos/reportes-ventas.webp",
-    alt: t(
-      "Reporte de ventas por periodo de Minimarket Manager",
-      "Minimarket Manager sales report by period",
-    ),
-    caption: t(
-      "Administración local · Reportes por periodo y exportación PDF",
-      "Local admin · Reports by period and PDF export",
-    ),
+    src: "/projects/minimarket-pos/ipad-02-carrito-y-total.webp",
+    device: "tablet",
+    alt: t("Carrito con productos y total de la venta en iPad", "Cart with products and sale total on iPad"),
   },
   {
-    src: "/projects/minimarket-pos/estadisticas-inventario.webp",
-    alt: t(
-      "Productos más vendidos y alertas de inventario",
-      "Best-selling products and inventory alerts",
-    ),
-    caption: t(
-      "Administración local · Productos más vendidos y alertas de inventario",
-      "Local admin · Best sellers and inventory alerts",
-    ),
+    src: "/projects/minimarket-pos/ipad-04-detalle-de-la-venta.webp",
+    device: "tablet",
+    alt: t("Detalle de la venta en el reporte en iPad", "Sale details in the report on iPad"),
   },
   {
-    src: "/projects/minimarket-pos/remoto-reportes-desktop.webp",
-    alt: t(
-      "Reportes de ventas en la administración remota de Minimarket Manager",
-      "Sales reports in Minimarket Manager's remote admin",
-    ),
-    caption: t(
-      "Administración remota · Consulta de ventas desde la web",
-      "Remote admin · Checking sales from the web",
-    ),
+    src: "/projects/minimarket-pos/ipad-05-estadisticas-de-ventas.webp",
+    device: "tablet",
+    alt: t("Estadísticas de ventas en iPad", "Sales statistics on iPad"),
   },
   {
     src: "/projects/minimarket-pos/remoto-productos-phone.webp",
-    alt: t(
-      "Gestión de productos en la administración remota de Minimarket Manager desde celular",
-      "Managing products in Minimarket Manager's remote admin from a phone",
-    ),
     device: "phone",
-    caption: t(
-      "Administración remota · Gestión de productos desde celular",
-      "Remote admin · Managing products from a phone",
-    ),
+    alt: t("Gestión de productos desde iPhone", "Product management on iPhone"),
   },
   {
-    src: "/projects/minimarket-pos/remoto-sincronizacion-tablet.webp",
-    alt: t(
-      "Reposición de sacos y paquetes con el estado de sincronización pendiente en iPad Air",
-      "Restocking sacks and packages with pending sync status on iPad Air",
-    ),
-    device: "tablet",
-    caption: t(
-      "Administración remota · Reposición y estado de sincronización en tablet",
-      "Remote admin · Restocking and sync status on tablet",
-    ),
+    src: "/projects/minimarket-pos/iphone-05-estadisticas-de-ventas.webp",
+    device: "phone",
+    alt: t("Estadísticas de ventas en iPhone", "Sales statistics on iPhone"),
   },
 ];
 
-const minimarketPhoneMedia = [minimarketMedia[0], minimarketMedia[1], minimarketMedia[7]];
+const minimarketCardMedia = [
+  {
+    src: "/projects/minimarket-pos/minimarket-pos-escritorio-version-corta.mp4",
+    type: "video",
+    poster: "/projects/minimarket-pos/escritorio-02-carrito-y-total.webp",
+    alt: t("Video de Minimarket Manager en escritorio", "Minimarket Manager video on desktop"),
+  },
+  minimarketMedia[3],
+  minimarketMedia[4],
+];
 
 const ecommercePhoneMedia = [
   {
@@ -266,74 +213,52 @@ const travelCalculatorTabletMedia = [
   },
 ];
 
+const travelCalculatorVideo = {
+    src: "/projects/travel-calculator/travel-calculator-demo-ipad.mp4",
+    type: "video",
+    poster: "/projects/travel-calculator/ipad-calculator.webp",
+    alt: t("Video de Travel Calculator en iPad", "Travel Calculator video on iPad"),
+    caption: t(
+      "Demostración de la calculadora en iPad",
+      "Calculator walkthrough on iPad",
+    ),
+  };
+
+const travelCalculatorAnalysis = {
+    src: "/projects/travel-calculator/ipad-analysis.webp",
+    device: "tablet",
+    alt: t("Análisis detallado del viaje en iPad", "Detailed trip analysis on iPad"),
+  };
+
 const travelCalculatorMedia = [
   ...travelCalculatorTabletMedia,
   {
     src: "/projects/travel-calculator/desktop-calculator-route.webp",
-    alt: t(
-      "Calculadora con ruta activa en la vista de escritorio",
-      "Calculator with an active route on desktop",
-    ),
+    alt: t("Mapa y calculadora en escritorio", "Map and calculator on desktop"),
   },
   {
     src: "/projects/travel-calculator/desktop-result.webp",
-    alt: t(
-      "Resumen del cálculo de viaje en la vista de escritorio",
-      "Trip estimate summary on desktop",
-    ),
+    alt: t("Resumen del cálculo en escritorio", "Trip estimate on desktop"),
   },
   {
     src: "/projects/travel-calculator/desktop-analysis.webp",
-    alt: t(
-      "Análisis detallado con elevación y consumo por segmento",
-      "Detailed analysis with elevation and fuel use per segment",
-    ),
+    alt: t("Elevación y consumo por tramo en escritorio", "Elevation and fuel use by segment on desktop"),
   },
-  {
-    src: "/projects/travel-calculator/desktop-profile.webp",
-    alt: t(
-      "Historial de viajes guardados en la vista de escritorio",
-      "Saved trip history on desktop",
-    ),
-  },
-  {
-    src: "/projects/travel-calculator/ipad-analysis.webp",
-    device: "tablet",
-    alt: t("Análisis detallado de un viaje en iPad", "Detailed trip analysis on iPad"),
-  },
-  {
-    src: "/projects/travel-calculator/ipad-share.webp",
-    device: "tablet",
-    alt: t(
-      "Opciones para compartir una estimación en iPad",
-      "Options to share an estimate on iPad",
-    ),
-  },
-  {
-    src: "/projects/travel-calculator/ipad-profile.webp",
-    device: "tablet",
-    alt: t(
-      "Perfil e historial de estimaciones en iPad",
-      "Profile and estimate history on iPad",
-    ),
-  },
-  {
-    src: "/projects/travel-calculator/ipad-about.webp",
-    device: "tablet",
-    alt: t(
-      "Metodología y arquitectura de Travel Calculator en iPad",
-      "Travel Calculator methodology and architecture on iPad",
-    ),
-  },
+  travelCalculatorAnalysis,
   {
     src: "/projects/travel-calculator/iphone-calculator.webp",
     device: "phone",
-    alt: t("Formulario de Travel Calculator en iPhone", "Travel Calculator form on iPhone"),
+    alt: t("Mapa de la ruta en iPhone", "Route map on iPhone"),
   },
   {
-    src: "/projects/travel-calculator/iphone-profile.webp",
+    src: "/projects/travel-calculator/iphone-trip-data.webp",
     device: "phone",
-    alt: t("Historial de Travel Calculator en iPhone", "Travel Calculator history on iPhone"),
+    alt: t("Formulario con los datos del viaje en iPhone", "Trip details form on iPhone"),
+  },
+  {
+    src: "/projects/travel-calculator/iphone-result.webp",
+    device: "phone",
+    alt: t("Resultado del cálculo en iPhone", "Trip estimate on iPhone"),
   },
 ];
 
@@ -541,8 +466,8 @@ const proyectos = [
     imagen: minimarketMedia[0].src,
     alt: minimarketMedia[0].alt,
     resumen: t(
-      "Solución para un minimarket familiar con POS offline, sincronización y administración web remota.",
-      "A system for a family-run minimarket with an offline POS, data sync and remote web administration.",
+      "Punto de venta en uso en un minimarket familiar. Permite seguir vendiendo sin internet y administrar el negocio a distancia.",
+      "Point-of-sale system used in a family-run minimarket. It keeps sales running offline and lets staff manage the business remotely.",
     ),
     fraseImpacto: t(
       "La operación sigue en el local; la administración también puede hacerse a distancia.",
@@ -550,15 +475,15 @@ const proyectos = [
     ),
     repoPrivado: REPO_PRIVADO_PRODUCCION,
     rol: t(
-      "Desarrollo full stack independiente para un minimarket familiar: POS local, interfaz, API REST, modelado de datos, respaldos y empaquetado para Windows. Evolución del sistema con sincronización, autenticación de administradoras y despliegue de la administración web remota.",
-      "Independent full stack development for a family-run minimarket: local POS, interface, REST API, data modeling, backups and Windows packaging. Later evolved the system with data sync, authentication for the store's administrators and deployment of the remote web admin.",
+      "Desarrollo full stack independiente para un minimarket familiar. Diseñé la interfaz, la API y el modelo de datos. Implementé los respaldos, la sincronización y el empaquetado para Windows. Preparé la instalación y validé la aplicación en el PC del negocio.",
+      "Independent full stack development for a family-run minimarket. I designed the interface, API and data model, implemented backups and sync, and packaged the app for Windows. I prepared the installation and tested the app on the store PC.",
     ),
     enfoque: t(
-      "Aplicación para un minimarket real que comenzó como un POS local y evolucionó para permitir la administración a distancia. El PC principal conserva el punto de venta y la administración, con Flask y SQLite para funcionar sin internet. Cuando hay conexión, sincroniza información con Supabase, que aporta almacenamiento remoto y autenticación para cuentas autorizadas. La vista web desplegada en Render ofrece solo administración y se adapta a celulares y tablets.",
-      "An application for a real minimarket that started as a local POS and evolved to support remote management. The main PC keeps the point of sale and administration, using Flask and SQLite to work without internet. When a connection is available, it syncs data with Supabase, which provides remote storage and authentication for authorized accounts. The web view deployed on Render is admin-only and adapts to phones and tablets.",
+      "Minimarket Manager está en producción en un minimarket familiar. El PC del local registra ventas, actualiza el stock y mantiene el catálogo disponible sin internet con Flask y SQLite. Cuando hay conexión, el sistema sincroniza los datos con Supabase, que también autentica las cuentas autorizadas. Desde la administración web en Render, esas cuentas pueden consultar y realizar cambios a distancia.",
+      "Minimarket Manager is in production at a family-run minimarket. The store PC records sales, updates stock and keeps the catalog available offline with Flask and SQLite. When connected, the system syncs data with Supabase, which also authenticates authorized accounts. Those accounts can view and make changes remotely through the admin site hosted on Render.",
     ),
-    phoneMedia: minimarketPhoneMedia,
-    media: minimarketMedia,
+    phoneMedia: minimarketCardMedia,
+    media: [minimarketMedia[1], minimarketMedia[8], minimarketMedia[6], minimarketMedia[4]],
     detalles: [
       t(
         "Registra ventas y descuenta stock en el PC principal, incluso sin conexión a internet.",
@@ -581,16 +506,8 @@ const proyectos = [
         "Lets administrators with authorized accounts access an admin-only web view.",
       ),
       t(
-        "Adapta la administración remota a celulares y tablets para usuarias no técnicas.",
-        "Adapts the remote admin to phones and tablets for non-technical users.",
-      ),
-      t(
-        "Incorpora estados de carga, opción para ver la contraseña y mensajes claros de sincronización.",
-        "Includes loading states, a show-password option and clear sync messages.",
-      ),
-      t(
-        "Conserva la información visible ante recargas y comunica el progreso de carga.",
-        "Keeps on-screen data across reloads and communicates loading progress.",
+        "Ofrece administración desde celulares y tablets, con mensajes de carga y sincronización y continuidad de la información visible ante recargas.",
+        "Supports administration on phones and tablets, with loading and sync messages and on-screen data preserved across reloads.",
       ),
     ],
     stack: [
@@ -619,8 +536,8 @@ const proyectos = [
       },
     ],
     aporteTecnico: t(
-      "Conecté la persistencia local en SQLite con los servicios remotos de Supabase, manteniendo el POS operativo sin internet y separando la administración web del punto de venta. También ajusté la continuidad de la interfaz ante recargas, los mensajes de sincronización y la experiencia de carga inicial en el plan gratuito de Render.",
-      "I connected local SQLite persistence with Supabase's remote services, keeping the POS operational without internet and separating the web admin from the point of sale. I also refined how the interface survives reloads, the sync messages and the initial loading experience on Render's free tier.",
+      "Preparé la instalación en Windows 10 con un catálogo recuperado de más de 1.000 productos. Excluí las ventas ficticias de las pruebas. Al probar la aplicación en el PC del negocio, detecté lentitud al desplazar la tabla de Productos. Reduje el trabajo de la interfaz durante el desplazamiento y comprobé la mejora en ese mismo equipo.",
+      "I prepared the Windows 10 installation with a recovered catalog of more than 1,000 products and excluded the mock sales used during testing. While testing on the store PC, I found that the Products table scrolled slowly. I reduced the work the interface does while scrolling and verified the improvement on the same PC.",
     ),
     origenProyecto: t(
       "Nació para cubrir la operación diaria de un minimarket real desde un PC. La necesidad de administrar el negocio a distancia impulsó su evolución hacia una solución local con servicios remotos, cuidando que la interfaz siguiera siendo clara para personas no técnicas.",
@@ -638,38 +555,29 @@ const proyectos = [
     imagen: travelCalculatorTabletMedia[0].src,
     alt: travelCalculatorTabletMedia[0].alt,
     resumen: t(
-      "Aplicación personal Full Stack con una versión publicada para estimar el consumo y costo de una ruta según el vehículo y sus condiciones.",
-      "A personal full stack application, with a live version, that estimates the fuel use and cost of a route based on the vehicle and trip conditions.",
+      "Traza una ruta, estima el gasto en combustible sin registrarte y revisa el consumo por tramo.",
+      "Plot a route, estimate fuel costs without signing up, and see fuel use by segment.",
     ),
     fraseImpacto: t(
-      "Una estimación de combustible que considera el vehículo y las condiciones de la ruta.",
-      "A fuel estimate that accounts for the vehicle and the route's conditions.",
+      "Planifica el gasto en combustible antes de salir.",
+      "Plan your fuel budget before setting out.",
     ),
-    demo: "https://travel-calculator-44v.pages.dev/",
-    repoPrivado: REPO_PRIVADO_PRODUCCION,
+    demo: "https://travelcalculator.jacou.cl/",
     estadoPublicacion: t(
-      "La demo está publicada en Cloudflare Pages; no todas las mejoras locales descritas están integradas en esa versión.",
-      "The demo is published on Cloudflare Pages; not every local improvement described here is included in that version yet.",
+      "El video muestra el recorrido en iPad. Usa «Ver aplicación» para probar la versión pública; algunas mejoras del caso pueden variar entre versiones.",
+      "The video shows the iPad walkthrough. Use “Open app” to try the public version. Some features described here may vary by release.",
     ),
     rol: t(
       "Desarrollo personal full stack: diseño de interfaz responsive, arquitectura frontend, API REST, modelo de cálculo, integración de servicios externos, persistencia, gestión de sesión y pruebas automatizadas.",
       "Personal full stack project: responsive interface design, frontend architecture, REST API, estimation model, external service integration, persistence, session management and automated testing.",
     ),
     enfoque: t(
-      "Travel Calculator transforma los datos del vehículo y las condiciones del recorrido en una estimación contextual y explicable, incluso cuando el vehículo no está en el catálogo y se declara manualmente. Permite calcular un viaje como invitado o iniciar sesión para guardarlo en el historial, y además del resultado rápido, permite revisar el consumo por segmento, el perfil de elevación y los factores que modificaron el cálculo.",
-      "Travel Calculator turns vehicle data and route conditions into a contextual, explainable estimate, even when the vehicle isn't in the catalog and is entered manually. Users can calculate a trip as a guest or sign in to save it to their history, and beyond the quick result they can review fuel use per segment, the elevation profile and the factors that changed the estimate.",
+      "Una cifra promedio de consumo sirve como punto de partida. Para estimar un viaje, Travel Calculator combina el rendimiento del vehículo con las condiciones de cada tramo y muestra cómo esos factores influyen en el resultado.",
+      "Average fuel economy is a starting point. Travel Calculator combines the vehicle’s fuel economy with conditions along each segment and shows how those factors affect the estimate.",
     ),
-    phoneMedia: travelCalculatorTabletMedia,
-    media: travelCalculatorMedia,
+    phoneMedia: [travelCalculatorVideo, travelCalculatorTabletMedia[2], travelCalculatorAnalysis],
+    media: [travelCalculatorMedia[3], travelCalculatorMedia[8], travelCalculatorTabletMedia[2], travelCalculatorAnalysis],
     detalles: [
-      t(
-        "Incorpora factores adicionales a la distancia y al consumo promedio para estimar combustible.",
-        "Adds factors beyond distance and average consumption to estimate fuel.",
-      ),
-      t(
-        "Adapta el rendimiento estándar o informado por el usuario al contexto de la ruta.",
-        "Adjusts the standard or user-reported fuel efficiency to the route's context.",
-      ),
       t(
         "Considera pendientes, elevación, clima, tipo de vía, congestión estimada según el horario, pasajeros, carga y estilo de conducción. No utiliza datos de tráfico en tiempo real.",
         "Considers slopes, elevation, weather, road type, estimated congestion by time of day, passengers, load and driving style. It does not use real-time traffic data.",
@@ -679,67 +587,23 @@ const proyectos = [
         "Lets users enter a custom vehicle (make, model, year, fuel and efficiency) when it isn't in the catalog.",
       ),
       t(
-        "Presenta un resumen inmediato y un análisis detallado con gráficos por segmento.",
-        "Shows an instant summary and a detailed analysis with per-segment charts.",
+        "Permite buscar rutas y utilizar la ubicación actual.",
+        "Lets users search routes and use their current location.",
       ),
-      t(
-        "Permite calcular un viaje como invitado, sin crear una cuenta, o iniciar sesión para guardarlo en el historial.",
-        "Lets users calculate a trip as a guest, without an account, or sign in to save it to their history.",
-      ),
-      t(
-        "Si la sesión expira durante un cálculo autenticado, cierra sesión de forma segura y reintenta automáticamente como invitado.",
-        "If the session expires during an authenticated calculation, it signs out safely and automatically retries as a guest.",
-      ),
-      t(
-        "Permite iniciar sesión con Google y guardar los viajes en el historial.",
-        "Supports Google sign-in and saving trips to the history.",
-      ),
-      t(
-        "Permite buscar rutas, utilizar la ubicación actual y consultar viajes guardados.",
-        "Lets users search routes, use their current location and browse saved trips.",
-      ),
-      t(
-        "Mantiene un historial autenticado con vistas de cuadrícula y lista.",
-        "Keeps an authenticated history with grid and list views.",
-      ),
-      t(
-        "Persistencia de usuarios e historial de viajes en PostgreSQL mediante SQLAlchemy.",
-        "Users and trip history persisted in PostgreSQL through SQLAlchemy.",
-      ),
-    ],
-    stack: [
-      { area: "Frontend", items: ["React", "TypeScript", "JavaScript", "Vite"] },
-      {
-        area: t("Backend y datos", "Backend & data"),
-        items: ["Python", "Flask", "Flask-Limiter", "SQLAlchemy", "PostgreSQL", "SQLite", "JWT"],
-      },
-      { area: t("Autenticación", "Authentication"), items: ["JWT", "Google"] },
-      {
-        area: t("Mapas y servicios externos", "Maps & external services"),
-        items: ["MapLibre", "LocationIQ", "Open-Meteo"],
-      },
-      {
-        area: t("Pruebas", "Testing"),
-        items: [
-          "unittest · backend",
-          t("Playwright · validaciones funcionales", "Playwright · functional checks"),
-        ],
-      },
-      {
-        area: t("Infraestructura", "Infrastructure"),
-        items: ["Cloudflare Pages · frontend", "Render · backend", "Neon · PostgreSQL"],
-      },
     ],
     aporteTecnico: t(
-      "El modelo de consumo es modular y calcula la ruta por segmentos, adaptando el rendimiento del vehículo —del catálogo o declarado a mano— al contexto de cada tramo. Diseñé el cálculo como invitado y el de vehículo personalizado sobre esa misma lógica de estimación, con una recuperación automática a modo invitado si el token expira a mitad de un cálculo autenticado. También invalido sesiones activas al cerrar sesión mediante una lista de revocación y una versión de sesión por usuario, y resolví en producción un incidente real de conexiones PostgreSQL muertas habilitando pool_pre_ping en SQLAlchemy.",
-      "The fuel model is modular and evaluates the route segment by segment, adapting the vehicle's efficiency (from the catalog or entered manually) to each stretch. I built guest calculations and custom vehicles on top of that same estimation logic, with automatic fallback to guest mode if the token expires mid-calculation. I also invalidate active sessions on sign-out using a revocation list and a per-user session version, and I fixed a real production incident of dead PostgreSQL connections by enabling pool_pre_ping in SQLAlchemy.",
+      "Diseñé un motor que estima el consumo por tramos a partir del rendimiento del catálogo o del dato ingresado por la persona. La interfaz muestra el costo estimado, el perfil de elevación y el consumo por segmento. Reutilicé el mismo cálculo para visitantes y usuarios con cuenta: con sesión iniciada, el viaje se guarda en el historial. Si la sesión vence durante el cálculo, la aplicación vuelve a intentarlo como invitado.",
+      "I designed a model that estimates fuel use segment by segment using catalog or user-entered fuel economy. The interface shows the estimated cost, elevation profile, and fuel use by segment. Guests and signed-in users share the same calculation, and signed-in users have their trips saved to their history. If the session expires mid-calculation, the app retries as a guest.",
     ),
     calidadValidacion: t(
-      "El backend incluye pruebas con unittest para cálculo, autenticación, vehículos personalizados y viajes como invitado. El frontend cuenta con una prueba E2E manual con Playwright para el flujo de invitado y la invalidación de sesión.",
-      "The backend includes unittest tests for calculations, authentication, custom vehicles and guest trips. The frontend has a manually run Playwright E2E test for the guest flow and session invalidation.",
+      "Las pruebas de backend cubren el cálculo, los vehículos personalizados y la autenticación. En el navegador, los escenarios automatizados se ejecutan bajo demanda y comprueban el cálculo como invitado y la recuperación ante una sesión vencida. Algunos escenarios simulan la API y los servicios externos para comprobar el comportamiento de la interfaz.",
+      "Backend tests cover calculations, custom vehicles, and authentication. On-demand automated browser scenarios check guest calculations and recovery after a session expires. Some scenarios mock the API and external services to verify how the interface responds.",
     ),
-    tecnologias: ["javascript", "react", "vite", "python", "flask", "postgres", "sqlalchemy", "jwt"],
-    tecnologiasTarjeta: ["react", "flask", "postgres"],
+    origenProyecto: t(
+      "La idea nació al planificar mis propios viajes. Quería estimar cuánto gastaría en combustible, pero las calculadoras que encontré se quedaban en la distancia y un consumo promedio. Por eso construí una herramienta que incorpora el rendimiento del vehículo, los pasajeros, el peso adicional y las condiciones de la ruta, y que muestra cómo esos factores influyen en la estimación.",
+      "The idea came from planning my own trips. I wanted to estimate fuel costs, but the calculators I found relied on distance and average fuel consumption. So I built a tool that accounts for the vehicle’s fuel economy, passengers, extra weight, and route conditions, and shows how those factors affect the estimate.",
+    ),
+    ocultarTecnologias: true,
     cardDevice: "tablet",
   },
   {
