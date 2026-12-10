@@ -465,8 +465,8 @@ const proyectos = [
       "Point-of-sale system used in a family-run minimarket. It keeps sales running offline and lets staff manage the business remotely.",
     ),
     fraseImpacto: t(
-      "La operación sigue en el local; la administración también puede hacerse a distancia.",
-      "Sales keep running in the store; management can also be done remotely.",
+      "Las ventas se registran en el local físico del minimarket y la administración también puede hacerse a distancia.",
+      "Sales are recorded at the physical store, and the business can also be managed remotely.",
     ),
     rol: t(
       "Desarrollo full stack independiente para un minimarket familiar. Diseñé la interfaz, la API y el modelo de datos. Implementé los respaldos, la sincronización y el empaquetado para Windows. Preparé la instalación y validé la aplicación en el PC del negocio.",
