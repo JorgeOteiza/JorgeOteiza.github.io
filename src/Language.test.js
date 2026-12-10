@@ -33,7 +33,7 @@ test("cambia todo el portafolio al inglés y recuerda la preferencia", () => {
   );
   const dialog = screen.getByRole("dialog");
   expect(within(dialog).getByText(/independent full stack development/i)).toBeInTheDocument();
-  expect(within(dialog).getByText(/private repository/i)).toBeInTheDocument();
+  expect(within(dialog).queryByText(/private repository/i)).not.toBeInTheDocument();
   expect(
     within(dialog).getByAltText(/cart with products and sale total on desktop/i),
   ).toBeInTheDocument();

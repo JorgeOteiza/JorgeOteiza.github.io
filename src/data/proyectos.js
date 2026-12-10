@@ -453,11 +453,6 @@ const shortUrlMedia = [
   },
 ];
 
-const REPO_PRIVADO_PRODUCCION = t(
-  "El código no es público porque el sistema está en producción.",
-  "The source code is private because the system is running in production.",
-);
-
 const proyectos = [
   {
     id: "minimarket",
@@ -473,7 +468,6 @@ const proyectos = [
       "La operación sigue en el local; la administración también puede hacerse a distancia.",
       "Sales keep running in the store; management can also be done remotely.",
     ),
-    repoPrivado: REPO_PRIVADO_PRODUCCION,
     rol: t(
       "Desarrollo full stack independiente para un minimarket familiar. Diseñé la interfaz, la API y el modelo de datos. Implementé los respaldos, la sincronización y el empaquetado para Windows. Preparé la instalación y validé la aplicación en el PC del negocio.",
       "Independent full stack development for a family-run minimarket. I designed the interface, API and data model, implemented backups and sync, and packaged the app for Windows. I prepared the installation and tested the app on the store PC.",
