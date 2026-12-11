@@ -378,6 +378,27 @@
   }
 }
 
+@media (max-width: 360px) {
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .profile-photo {
+    width: calc(100% - 24px);
+    max-width: 282px;
+  }
+
+  .profile-photo img {
+    width: 100%;
+  }
+
+  .orbit-one {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button-primary,
   .button-secondary {
