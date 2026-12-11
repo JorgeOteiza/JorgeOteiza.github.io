@@ -94,10 +94,10 @@ const ui = {
       title: "Sobre mí",
       lead: "Me gusta convertir problemas cotidianos en productos claros, rápidos y fáciles de usar.",
       paragraphs: [
-        "Soy desarrollador full stack y trabajo principalmente con React, Flask y FastAPI. Diseño interfaces, construyo APIs REST y modelo datos con PostgreSQL y SQLite para resolver necesidades reales. Me interesa construir productos completos, conectando la experiencia de usuario, la lógica de negocio y los datos.",
-        "Uso agentes de IA para apoyar la implementación, las pruebas y la revisión de seguridad. Defino el alcance de cada rol, reviso sus hallazgos y decido qué incorporar según la evidencia del código y de las pruebas.",
-        "Minimarket Manager resume mi forma de trabajar: entender la operación de un negocio real y construir una solución que permita seguir vendiendo sin internet, con sincronización y administración remota cuando hay conexión.",
-        "También trabajo con autenticación, pruebas automatizadas, contenedores y despliegues en producción. Busco mi primera oportunidad profesional en desarrollo de software, dentro de un equipo donde pueda aportar, aprender y seguir creciendo.",
+        "Soy desarrollador Full Stack Junior. Mi proyecto principal, Minimarket Manager, es un sistema de punto de venta e inventario que un minimarket familiar usa a diario, incluso sin conexión. También desarrollé y mantengo en producción Travel Calculator, una aplicación para estimar el consumo y el costo de combustible de una ruta.",
+        "Creé AuthFlow como proyecto personal para implementar autenticación y gestión de cuentas. Durante mi formación en 4Geeks Academy, participé en el desarrollo colaborativo de El Rincón del Vino, un e-commerce con catálogo, carrito y flujo de compra.",
+        "Uso agentes de IA para apoyar la implementación, las pruebas y la revisión de seguridad. Defino el alcance de cada rol, contrasto sus hallazgos y decido qué cambios incorporar según la evidencia del código y de las pruebas.",
+        "Busco mi primera oportunidad laboral en desarrollo Full Stack para aportar esta experiencia práctica, colaborar con un equipo y seguir creciendo técnicamente.",
       ],
       processLabel: "Cómo trabajo",
       process: [
@@ -107,7 +107,7 @@ const ui = {
         },
         {
           title: "Diseñar la arquitectura",
-          text: "Conecto interfaz, API, datos y reglas de negocio como un solo producto. En Minimarket Manager usé asistentes de IA para contrastar alternativas y apoyar el diagnóstico, y complementé ese trabajo con revisiones independientes de arquitectura, calidad y seguridad, mientras yo tomé las decisiones y validé la aplicación en el PC del negocio.",
+          text: "Conecto la interfaz, la API y los datos con las reglas de negocio.",
         },
         {
           title: "Probar e iterar",
@@ -213,10 +213,10 @@ const ui = {
       title: "About me",
       lead: "I enjoy turning everyday problems into clear, fast and easy-to-use products.",
       paragraphs: [
-        "I'm a full stack developer working mainly with React, Flask and FastAPI. I design interfaces, build REST APIs and model data with PostgreSQL and SQLite to solve real needs. I'm interested in building complete products that connect user experience, business logic and data.",
-        "I use AI agents to support implementation, testing and security review. I define the scope of each role, review their findings and decide what to incorporate based on evidence from the code and tests.",
-        "Minimarket Manager sums up how I work: understanding how a real business operates and building a solution that keeps sales running without internet, with sync and remote management whenever there's a connection.",
-        "I also work with authentication, automated testing, containers and production deployments. I'm looking for my first professional role in software development, on a team where I can contribute, learn and keep growing.",
+        "I'm a junior full stack developer. My main project, Minimarket Manager, is a point-of-sale and inventory system that a family-run store uses daily, including offline. I also built and maintain Travel Calculator in production, a web app that estimates fuel consumption and cost for a route.",
+        "I built AuthFlow as a personal project to implement authentication and account management. During my training at 4Geeks Academy, I helped build El Rincón del Vino, an e-commerce site with a catalog, cart and checkout.",
+        "I use AI agents to support implementation, testing and security review. I define each role's scope, compare their findings and decide which changes to adopt based on evidence from the code and tests.",
+        "I'm looking for my first full stack development role, where I can contribute this hands-on experience, collaborate with a team and keep developing my skills.",
       ],
       processLabel: "How I work",
       process: [
@@ -226,7 +226,7 @@ const ui = {
         },
         {
           title: "Design the architecture",
-          text: "I connect interface, API, data and business rules as a single product. For Minimarket Manager, I used AI assistants to compare options and help diagnose issues, alongside independent reviews of architecture, quality and security, while I made the decisions and tested the app on the store PC.",
+          text: "I connect the interface, API and data with the business rules.",
         },
         {
           title: "Test and iterate",

@@ -480,8 +480,8 @@ const proyectos = [
       "I prepared the Windows 10 installation with a recovered catalog of more than 1,000 products and excluded the mock sales used during testing. While testing on the store PC, I found that the Products table scrolled slowly. I reduced the work the interface does while scrolling and verified the improvement on the same PC.",
     ),
     metodoTrabajo: t(
-      "Usé Codex y ChatGPT para diagnosticar problemas, preparar cambios y revisar pruebas. Contrasté los hallazgos de arquitectura, QA y seguridad. Después del ajuste de rendimiento, comprobé personalmente que la tabla de Productos se desplazaba con mayor fluidez en el PC del negocio.",
-      "I used Codex and ChatGPT to diagnose issues, prepare changes and review tests. I compared findings from architecture, QA and security reviews. After the performance change, I personally verified that the Products table scrolled more smoothly on the store PC.",
+      "Usé Codex y ChatGPT para diagnosticar problemas, preparar cambios y revisar pruebas. Contrasté los hallazgos de las revisiones de arquitectura, QA y seguridad antes de decidir qué cambios incorporar.",
+      "I used Codex and ChatGPT to diagnose issues, prepare changes and review tests. I compared findings from architecture, QA and security reviews before deciding which changes to adopt.",
     ),
     origenProyecto: t(
       "Nació para cubrir la operación diaria de un minimarket real desde un PC. La necesidad de administrar el negocio a distancia impulsó su evolución hacia una solución local con servicios remotos, cuidando que la interfaz siguiera siendo clara para personas no técnicas.",
@@ -508,8 +508,8 @@ const proyectos = [
     ),
     demo: "https://travelcalculator.jacou.cl/",
     estadoPublicacion: t(
-      "El video muestra el recorrido en iPad. Usa «Ver aplicación» para probar la versión pública; algunas mejoras del caso pueden variar entre versiones.",
-      "The video shows the iPad walkthrough. Use “Open app” to try the public version. Some features described here may vary by release.",
+      "Travel Calculator está en producción. Puedes probarlo desde «Ver aplicación». El video muestra un recorrido en iPad. Algunas funciones pueden variar entre versiones.",
+      "Travel Calculator is live. Select “Open app” to try it. The video shows an iPad walkthrough. Some features may vary by release.",
     ),
     rol: t(
       "Desarrollo personal full stack: diseño de interfaz responsive, arquitectura frontend, API REST, modelo de cálculo, integración de servicios externos, persistencia, gestión de sesión y pruebas automatizadas.",
@@ -600,14 +600,14 @@ const proyectos = [
     id: "authflow",
     titulo: "AuthFlow",
     categoria: t(
-      "Proyecto de práctica · Seguridad · Full stack",
-      "Practice project · Security · Full stack",
+      "Proyecto personal · Autenticación · Full stack",
+      "Personal project · Authentication · Full stack",
     ),
     imagen: authflowSignup.src,
     alt: authflowSignup.alt,
     resumen: t(
-      "Proyecto de práctica full stack de autenticación con sesiones JWT en cookies HttpOnly, verificación de correo y gestión de cuentas.",
-      "A full stack authentication practice project with JWT sessions in HttpOnly cookies, email verification and account management.",
+      "Proyecto personal full stack de autenticación con sesiones JWT en cookies HttpOnly, verificación de correo y gestión de cuentas.",
+      "A personal full stack authentication project with JWT sessions in HttpOnly cookies, email verification and account management.",
     ),
     fraseImpacto: t(
       "Gestión de cuentas y sesiones, desde el registro hasta la recuperación de acceso.",

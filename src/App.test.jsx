@@ -58,7 +58,7 @@ test("muestra la presentación y las secciones principales", () => {
   expect(screen.getAllByText(/full stack/i).length).toBeGreaterThanOrEqual(4);
   expect(screen.getByText(/Full Stack Developer Junior/i)).toBeInTheDocument();
   expect(
-    screen.getByText(/mi primera oportunidad profesional en desarrollo de software/i),
+    screen.getByText(/mi primera oportunidad laboral en desarrollo Full Stack/i),
   ).toBeInTheDocument();
   expect(
     Array.from(document.querySelectorAll(".projects-grid .phone-project h3")).map(
@@ -122,7 +122,7 @@ test("no expone repositorios privados y aclara el estado publicado de Travel Cal
     }),
   );
   expect(
-    screen.getByText(/usa «ver aplicación» para probar la versión pública/i),
+    screen.getByText(/Travel Calculator está en producción/i),
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("link", { name: /ver repositorio/i }),
