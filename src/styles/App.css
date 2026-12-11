@@ -67,6 +67,13 @@ body {
   background-position: center;
 }
 
+@media (max-width: 360px) {
+  #root {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 .App {
   display: flex;
   width: 100%;
