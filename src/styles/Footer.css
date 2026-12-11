@@ -125,6 +125,12 @@
   }
 }
 
+@media (max-width: 360px) {
+  .title-contact:lang(es) {
+    font-size: 2.05rem;
+  }
+}
+
 @media (max-height: 820px) and (min-width: 761px) {
   .footer {
     margin-top: 50px;
