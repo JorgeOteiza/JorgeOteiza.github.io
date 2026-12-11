@@ -92,7 +92,7 @@ const ui = {
     about: {
       eyebrow: "La persona detrás del código",
       title: "Sobre mí",
-      lead: "Me gusta convertir problemas cotidianos en productos claros, rápidos y fáciles de usar.",
+      lead: "Me gusta entender cómo se trabaja en la práctica y crear herramientas que faciliten el día a día.",
       paragraphs: [
         "Soy desarrollador Full Stack Junior. Mi proyecto principal, Minimarket Manager, es un sistema de punto de venta e inventario que un minimarket familiar usa a diario, incluso sin conexión. También desarrollé y mantengo en producción Travel Calculator, una aplicación para estimar el consumo y el costo de combustible de una ruta.",
         "Creé AuthFlow como proyecto personal para implementar autenticación y gestión de cuentas. Durante mi formación en 4Geeks Academy, participé en el desarrollo colaborativo de El Rincón del Vino, un e-commerce con catálogo, carrito y flujo de compra.",
@@ -211,7 +211,7 @@ const ui = {
     about: {
       eyebrow: "The person behind the code",
       title: "About me",
-      lead: "I enjoy turning everyday problems into clear, fast and easy-to-use products.",
+      lead: "I like understanding how people work and building tools that make their day-to-day work easier.",
       paragraphs: [
         "I'm a junior full stack developer. My main project, Minimarket Manager, is a point-of-sale and inventory system that a family-run store uses daily, including offline. I also built and maintain Travel Calculator in production, a web app that estimates fuel consumption and cost for a route.",
         "I built AuthFlow as a personal project to implement authentication and account management. During my training at 4Geeks Academy, I helped build El Rincón del Vino, an e-commerce site with a catalog, cart and checkout.",
