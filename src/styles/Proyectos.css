@@ -2360,6 +2360,16 @@ body.modal-open {
   }
 }
 
+@media (max-width: 360px) {
+  .projects-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title-prjct {
+    font-size: 2.2rem;
+  }
+}
+
 @media (max-height: 820px) and (min-width: 901px) {
   .proyectos {
     padding-top: 78px;
