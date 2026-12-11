@@ -17,10 +17,10 @@ test("cambia todo el portafolio al inglés y recuerda la preferencia", () => {
   );
 
   expect(
-    screen.getByRole("heading", { name: /i build digital products/i }),
+    screen.getByRole("heading", { name: /i build web applications/i }),
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { name: /products that live beyond the code/i }),
+    screen.getByRole("heading", { name: /featured projects/i }),
   ).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "About me" })).toBeInTheDocument();
   expect(document.documentElement.lang).toBe("en");
@@ -41,7 +41,7 @@ test("cambia todo el portafolio al inglés y recuerda la preferencia", () => {
   fireEvent.keyDown(window, { key: "Escape" });
   fireEvent.click(screen.getByRole("button", { name: "Español" }));
   expect(
-    screen.getByRole("heading", { name: /desarrollo productos digitales/i }),
+    screen.getByRole("heading", { name: /desarrollo aplicaciones web/i }),
   ).toBeInTheDocument();
   expect(document.documentElement.lang).toBe("es");
 });

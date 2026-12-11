@@ -28,10 +28,10 @@ const ui = {
     home: {
       availability: "Disponible para nuevos desafíos",
       kicker: "Jorge Oteiza · Full Stack Developer Junior",
-      titleStart: "Desarrollo productos digitales ",
+      titleStart: "Desarrollo aplicaciones web ",
       titleEm: "de principio a fin.",
       description:
-        "Desarrollo aplicaciones con React y Python, desde la interfaz y las APIs hasta los datos y el despliegue.",
+        "Trabajo con React y Python y llevo mis proyectos desde la interfaz y las APIs hasta el despliegue. Mi proyecto principal, Minimarket Manager, se usa a diario en un negocio familiar.",
       viewProjects: "Ver proyectos",
       socialLabel: "Redes profesionales",
       proof: [
@@ -43,9 +43,9 @@ const ui = {
     },
     projects: {
       eyebrow: "Trabajo seleccionado",
-      title: "Productos que viven más allá del código.",
+      title: "Proyectos destacados",
       intro:
-        "Cada dispositivo abre una historia: el problema, las decisiones y la tecnología que convirtió una idea en una aplicación funcional.",
+        "Explora un punto de venta que funciona sin internet, una calculadora de viajes en producción y otros proyectos de autenticación y comercio electrónico.",
       featured: "Proyecto destacado",
       case: "Caso",
       mainTech: "Tecnologías principales",
@@ -77,8 +77,7 @@ const ui = {
       privateRepo: "Repositorio privado",
     },
     tech: {
-      eyebrow: "Tecnologías de mis proyectos",
-      title: "Un stack para construir, medir y mejorar.",
+      title: "Tecnologías que uso en mis proyectos",
       groups: {
         frontend: "Frontend",
         backend: "Backend y APIs",
@@ -151,19 +150,19 @@ const ui = {
     home: {
       availability: "Open to new opportunities",
       kicker: "Jorge Oteiza · Junior Full Stack Developer",
-      titleStart: "I build digital products ",
+      titleStart: "I build web applications ",
       titleEm: "from start to finish.",
       description:
-        "I build applications with React and Python, from the interface and APIs to the data layer and deployment.",
+        "I work with React and Python, taking projects from the interface and APIs through deployment. My main project, Minimarket Manager, is used daily by a family-run store.",
       viewProjects: "View projects",
       socialLabel: "Professional profiles",
       proof: ["Real-world apps", "REST APIs", "User experience", "Data & automation"],
     },
     projects: {
       eyebrow: "Selected work",
-      title: "Products that live beyond the code.",
+      title: "Featured projects",
       intro:
-        "Each device opens a story: the problem, the decisions and the technology that turned an idea into a working application.",
+        "Explore an offline point-of-sale system, a live trip calculator, and projects in authentication and e-commerce.",
       featured: "Featured project",
       case: "Case",
       mainTech: "Main technologies",
@@ -195,8 +194,7 @@ const ui = {
       privateRepo: "Private repository",
     },
     tech: {
-      eyebrow: "Technologies from my projects",
-      title: "A stack to build, measure and improve.",
+      title: "Technologies I use in my projects",
       groups: {
         frontend: "Frontend",
         backend: "Backend & APIs",

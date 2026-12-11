@@ -4,13 +4,13 @@ import App from "./App";
 test("muestra la presentación y las secciones principales", () => {
   render(<App />);
   expect(
-    screen.getByRole("heading", { name: /desarrollo productos digitales/i }),
+    screen.getByRole("heading", { name: /desarrollo aplicaciones web/i }),
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { name: /un stack para construir/i }),
+    screen.getByRole("heading", { name: /tecnologías que uso en mis proyectos/i }),
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { name: /productos que viven/i }),
+    screen.getByRole("heading", { name: /proyectos destacados/i }),
   ).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Ver CV" })).toHaveAttribute(
     "href",

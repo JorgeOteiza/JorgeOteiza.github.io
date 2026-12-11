@@ -239,11 +239,7 @@ const Tecnologías = () => {
   return (
     <section id="tecnologias" className="tecnologias">
       <div className="technology-heading">
-        <span className="section-number">02</span>
-        <div>
-          <span className="section-eyebrow">{t.tech.eyebrow}</span>
-          <h2 className="title-tecnologias">{t.tech.title}</h2>
-        </div>
+        <h2 className="title-tecnologias">{t.tech.title}</h2>
       </div>
       <div className="technology-groups">
         {groups.map((group) => (
