@@ -9,10 +9,7 @@ const Footer = () => {
     <footer className="footer" id="contacto">
       <div className="containerFooter">
         <span className="footer-eyebrow">{t.footer.eyebrow}</span>
-        <h2 className="title-contact">
-          {t.footer.titleStart}
-          <em>{t.footer.titleEm}</em>
-        </h2>
+        <h2 className="title-contact">{t.footer.title}</h2>
         <p className="footer-copy">{t.footer.copy}</p>
         <a href="mailto:oteiza.jor@gmail.com" className="contact-cta">
           {t.footer.cta}

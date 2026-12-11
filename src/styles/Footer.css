@@ -38,11 +38,6 @@
   line-height: 0.95;
 }
 
-.title-contact em {
-  color: var(--color-primary);
-  font-style: normal;
-}
-
 .footer-copy {
   max-width: 600px;
   margin: 0;
