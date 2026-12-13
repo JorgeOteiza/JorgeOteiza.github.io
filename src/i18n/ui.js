@@ -95,7 +95,7 @@ const ui = {
       paragraphs: [
         "Soy desarrollador Full Stack Junior. Mi proyecto principal, Minimarket Manager, es un sistema de punto de venta e inventario que un minimarket familiar usa a diario, incluso sin conexión. También desarrollé y mantengo en producción Travel Calculator, una aplicación para estimar el consumo y el costo de combustible de una ruta.",
         "Creé AuthFlow como proyecto personal para implementar autenticación y gestión de cuentas. Durante mi formación en 4Geeks Academy, participé en el desarrollo colaborativo de El Rincón del Vino, un e-commerce con catálogo, carrito y flujo de compra.",
-        "Uso agentes de IA para apoyar la implementación, las pruebas y la revisión de seguridad. Defino el alcance de cada rol, contrasto sus hallazgos y decido qué cambios incorporar según la evidencia del código y de las pruebas.",
+        "Me adapto a los avances en TI aprendiendo a usar nuevas herramientas y evaluando qué aportan a cada proyecto. Fortalezco mis fundamentos de diseño de software, datos y pruebas para entender cómo se comporta un sistema y tomar decisiones cuando cambian las herramientas.",
         "Busco mi primera oportunidad laboral en desarrollo Full Stack para aportar esta experiencia práctica, colaborar con un equipo y seguir creciendo técnicamente.",
       ],
       processLabel: "Cómo trabajo",
@@ -110,7 +110,7 @@ const ui = {
         },
         {
           title: "Probar e iterar",
-          text: "Valido recorridos críticos, automatizo pruebas y refino la experiencia.",
+          text: "Coordino agentes de IA para apoyar la implementación, las pruebas y la revisión de seguridad. Defino el alcance de cada rol y contrasto sus hallazgos. Para facilitar la revisión del código, busco cubrir los flujos críticos con pruebas automatizadas de resultados reproducibles y uso esa evidencia para decidir qué cambios integrar.",
         },
         {
           title: "Publicar y observar",
@@ -212,7 +212,7 @@ const ui = {
       paragraphs: [
         "I'm a junior full stack developer. My main project, Minimarket Manager, is a point-of-sale and inventory system that a family-run store uses daily, including offline. I also built and maintain Travel Calculator in production, a web app that estimates fuel consumption and cost for a route.",
         "I built AuthFlow as a personal project to implement authentication and account management. During my training at 4Geeks Academy, I helped build El Rincón del Vino, an e-commerce site with a catalog, cart and checkout.",
-        "I use AI agents to support implementation, testing and security review. I define each role's scope, compare their findings and decide which changes to adopt based on evidence from the code and tests.",
+        "I adapt to advances in technology by learning new tools and evaluating what they bring to each project. I'm strengthening my foundations in software design, data and testing to understand how systems behave and make sound decisions as tools change.",
         "I'm looking for my first full stack development role, where I can contribute this hands-on experience, collaborate with a team and keep developing my skills.",
       ],
       processLabel: "How I work",
@@ -227,7 +227,7 @@ const ui = {
         },
         {
           title: "Test and iterate",
-          text: "I validate critical flows, automate tests and refine the experience.",
+          text: "I coordinate AI agents to support implementation, testing and security review. I define each role's scope and compare their findings. To make code review easier, I aim to cover critical flows with automated tests that produce reproducible results and use that evidence to decide which changes to merge.",
         },
         {
           title: "Ship and observe",
