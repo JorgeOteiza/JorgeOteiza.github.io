@@ -411,8 +411,8 @@ const proyectos = [
       "Sales are recorded at the physical store, and the business can also be managed remotely.",
     ),
     rol: t(
-      "Desarrollo full stack independiente para un minimarket familiar. Diseñé la interfaz, la API y el modelo de datos. Implementé los respaldos, la sincronización y el empaquetado para Windows. Preparé la instalación y validé la aplicación en el PC del negocio.",
-      "Independent full stack development for a family-run minimarket. I designed the interface, API and data model, implemented backups and sync, and packaged the app for Windows. I prepared the installation and tested the app on the store PC.",
+      "Desarrollo full stack independiente para un minimarket familiar. Retomé el proyecto cuando todavía había funciones pendientes. Completé el diseño de la base de datos, implementé la persistencia de datos, mejoré la interfaz y el backend, y puse en marcha la sincronización. También preparé los respaldos y el instalador para Windows.",
+      "Independent full stack development for a family-run minimarket. I took over the project while several features were still unfinished. I completed the database design, implemented data persistence, improved the interface and backend, and got synchronization running. I also set up backups and prepared the Windows installer.",
     ),
     enfoque: t(
       "Minimarket Manager está en producción en un minimarket familiar. El PC del local registra ventas, actualiza el stock y mantiene el catálogo disponible sin internet con Flask y SQLite. Cuando hay conexión, el sistema sincroniza los datos con Supabase, que también autentica las cuentas autorizadas. Desde la administración web en Render, esas cuentas pueden consultar y realizar cambios a distancia.",
@@ -476,12 +476,12 @@ const proyectos = [
       },
     ],
     aporteTecnico: t(
-      "Preparé la instalación en Windows 10 con un catálogo recuperado de más de 1.000 productos. Excluí las ventas ficticias de las pruebas. Al probar la aplicación en el PC del negocio, detecté lentitud al desplazar la tabla de Productos. Reduje el trabajo de la interfaz durante el desplazamiento y comprobé la mejora en ese mismo equipo.",
-      "I prepared the Windows 10 installation with a recovered catalog of more than 1,000 products and excluded the mock sales used during testing. While testing on the store PC, I found that the Products table scrolled slowly. I reduced the work the interface does while scrolling and verified the improvement on the same PC.",
+      "Preparé la instalación en Windows 10 con un catálogo recuperado de más de 1.000 productos y dejé fuera las ventas de prueba. Al recorrer la tabla de Productos en el computador de la caja, noté que se desplazaba con lentitud. Usé Codex y ChatGPT para explorar qué podía estar causando la lentitud. Evalué sus sugerencias y probé cambios que reducían el trabajo de la interfaz durante el desplazamiento. Después volví a recorrer el catálogo en el mismo computador y observé que la tabla se desplazaba con mayor fluidez.",
+      "I prepared the Windows 10 installation with a recovered catalog of more than 1,000 products and left out the test sales. While browsing the Products table on the checkout computer, I noticed that it scrolled slowly. I used Codex and ChatGPT to explore what might be slowing it down. I evaluated their suggestions and tried changes that reduced the work the interface did during scrolling. Then I browsed the catalog again on the same computer and found that the table scrolled more smoothly.",
     ),
     metodoTrabajo: t(
-      "Usé Codex y ChatGPT para diagnosticar problemas, preparar cambios y revisar pruebas. Contrasté los hallazgos de las revisiones de arquitectura, QA y seguridad antes de decidir qué cambios incorporar.",
-      "I used Codex and ChatGPT to diagnose issues, prepare changes and review tests. I compared findings from architecture, QA and security reviews before deciding which changes to adopt.",
+      "Usé Codex y ChatGPT durante el desarrollo para investigar problemas, preparar cambios y revisar pruebas. Contrasté los hallazgos de arquitectura, QA y seguridad antes de decidir qué incorporar.",
+      "I used Codex and ChatGPT during development to investigate issues, prepare changes and review tests. I compared findings from architecture, QA and security reviews before deciding which changes to adopt.",
     ),
     origenProyecto: t(
       "Nació para cubrir la operación diaria de un minimarket real desde un PC. La necesidad de administrar el negocio a distancia impulsó su evolución hacia una solución local con servicios remotos, cuidando que la interfaz siguiera siendo clara para personas no técnicas.",
