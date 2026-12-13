@@ -31,7 +31,7 @@ const ui = {
       titleStart: "Desarrollo aplicaciones web ",
       titleEm: "de principio a fin.",
       description:
-        "Trabajo con React y Python y llevo mis proyectos desde la interfaz y las APIs hasta el despliegue. Mi proyecto principal, Minimarket Manager, se usa a diario en un negocio familiar.",
+        "Trabajo con React y Python y llevo mis proyectos desde la interfaz y las APIs hasta el despliegue. Mi proyecto principal, Minimarket Manager, se usa a diario en un minimarket para registrar ventas y gestionar el inventario.",
       viewProjects: "Ver proyectos",
       socialLabel: "Redes profesionales",
       proof: [
@@ -153,7 +153,7 @@ const ui = {
       titleStart: "I build web applications ",
       titleEm: "from start to finish.",
       description:
-        "I work with React and Python, taking projects from the interface and APIs through deployment. My main project, Minimarket Manager, is used daily by a family-run store.",
+        "I work with React and Python, taking projects from the interface and APIs through deployment. My main project, Minimarket Manager, is used daily by a neighborhood grocery store to record sales and manage inventory.",
       viewProjects: "View projects",
       socialLabel: "Professional profiles",
       proof: ["Real-world apps", "REST APIs", "User experience", "Data & automation"],
