@@ -570,8 +570,8 @@ const proyectos = [
       "I helped build the original project in a team of four. After the bootcamp, I led stabilization, the responsive redesign and improvements to authentication, checkout and testing.",
     ),
     enfoque: t(
-      "El Rincón del Vino nació como proyecto colaborativo en 4Geeks Academy. La tienda permite explorar vinos chilenos, comparar precios y disponibilidad, guardar favoritos y completar una compra de demostración desde distintos dispositivos.",
-      "El Rincón del Vino began as a collaborative project at 4Geeks Academy. The shop lets visitors explore Chilean wines, compare prices and availability, save favorites and complete a demo purchase across devices.",
+      "El Rincón del Vino nació como proyecto final colaborativo del bootcamp de 4Geeks Academy. La tienda permite explorar vinos chilenos, comparar precios y disponibilidad, guardar favoritos y completar una compra de demostración desde distintos dispositivos.",
+      "El Rincón del Vino began as the collaborative final project of the 4Geeks Academy bootcamp. The shop lets visitors explore Chilean wines, compare prices and availability, save favorites and complete a demo purchase across devices.",
     ),
     stack: [
       { area: "Frontend", items: ["React", "JavaScript", "Bootstrap 5"] },
