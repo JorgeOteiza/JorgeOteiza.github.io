@@ -27,66 +27,81 @@ export const nombresTecnologias = {
 
 const minimarketMedia = [
   {
-    src: "/projects/minimarket-pos/escritorio-01-entrada-punto-de-venta.webp",
+    src: "/projects/minimarket-pos/actual-01-punto-de-venta.webp",
     device: "desktop",
-    alt: t("Punto de venta listo para cobrar en escritorio", "Checkout ready for a sale on desktop"),
+    alt: t("Punto de venta con productos y total", "Point of sale with products and sale total"),
   },
   {
-    src: "/projects/minimarket-pos/escritorio-02-carrito-y-total.webp",
-    device: "desktop",
-    alt: t("Carrito con productos y total de la venta en escritorio", "Cart with products and sale total on desktop"),
+    src: "/projects/minimarket-pos/actual-13-administracion-movil.webp",
+    device: "phone",
+    alt: t("Gestión de productos desde iPhone", "Product management on iPhone"),
   },
   {
-    src: "/projects/minimarket-pos/escritorio-03-venta-registrada.webp",
+    src: "/projects/minimarket-pos/actual-08-estadisticas-de-ventas.webp",
     device: "desktop",
-    alt: t("Confirmación de venta registrada en escritorio", "Sale recorded confirmation on desktop"),
+    alt: t("Estadísticas de ventas y comparación de períodos", "Sales statistics and period comparison"),
   },
   {
-    src: "/projects/minimarket-pos/escritorio-04-detalle-de-la-venta.webp",
+    src: "/projects/minimarket-pos/actual-09-mas-vendidos-y-categorias.webp",
     device: "desktop",
-    alt: t("Detalle de la venta en el reporte en escritorio", "Sale details in the report on desktop"),
+    alt: t("Productos más vendidos y ventas por categoría", "Best-selling products and sales by category"),
   },
   {
-    src: "/projects/minimarket-pos/escritorio-05-estadisticas-de-ventas.webp",
+    src: "/projects/minimarket-pos/actual-10-horarios-e-inventario.webp",
     device: "desktop",
-    alt: t("Estadísticas de ventas en escritorio", "Sales statistics on desktop"),
+    alt: t("Horarios de mayor venta y estado del inventario", "Peak sales times and inventory status"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-03-gestion-de-productos.webp",
+    device: "desktop",
+    alt: t("Gestión local de productos, precios e inventario", "Local product, price and inventory management"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-04-ajuste-de-inventario.webp",
+    device: "desktop",
+    alt: t("Ajuste de stock de un producto", "Product stock adjustment"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-05-sacos-y-paquetes.webp",
+    device: "desktop",
+    alt: t("Registro de reposición de sacos y paquetes", "Bulk sack and package restocking"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-07-reporte-de-ventas.webp",
+    device: "desktop",
+    alt: t("Reporte de ventas y productos más vendidos", "Sales report and best-selling products"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-11-administracion-remota.webp",
+    device: "desktop",
+    alt: t("Administración web remota de productos", "Remote web product management"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-12-sincronizacion-simulada.webp",
+    device: "desktop",
+    alt: t("Demostración de sincronización simulada", "Simulated synchronization demonstration"),
+  },
+  {
+    src: "/projects/minimarket-pos/actual-02-venta-registrada.webp",
+    device: "desktop",
+    alt: t("Confirmación de venta registrada", "Sale recorded confirmation"),
   },
   {
     src: "/projects/minimarket-pos/ipad-02-carrito-y-total.webp",
     device: "tablet",
     alt: t("Carrito con productos y total de la venta en iPad", "Cart with products and sale total on iPad"),
   },
-  {
-    src: "/projects/minimarket-pos/ipad-04-detalle-de-la-venta.webp",
-    device: "tablet",
-    alt: t("Detalle de la venta en el reporte en iPad", "Sale details in the report on iPad"),
-  },
-  {
-    src: "/projects/minimarket-pos/ipad-05-estadisticas-de-ventas.webp",
-    device: "tablet",
-    alt: t("Estadísticas de ventas en iPad", "Sales statistics on iPad"),
-  },
-  {
-    src: "/projects/minimarket-pos/remoto-productos-phone.webp",
-    device: "phone",
-    alt: t("Gestión de productos desde iPhone", "Product management on iPhone"),
-  },
-  {
-    src: "/projects/minimarket-pos/iphone-05-estadisticas-de-ventas.webp",
-    device: "phone",
-    alt: t("Evolución de ventas y productos más vendidos en iPhone", "Sales trends and best-selling products on iPhone"),
-  },
 ];
 
 const minimarketCardMedia = [
   {
-    src: "/projects/minimarket-pos/minimarket-pos-escritorio-version-corta.mp4",
+    src: "/projects/minimarket-pos/minimarket-manager-app.mp4",
     type: "video",
-    poster: "/projects/minimarket-pos/escritorio-02-carrito-y-total.webp",
+    poster: minimarketMedia[0].src,
     alt: t("Video de Minimarket Manager en escritorio", "Minimarket Manager video on desktop"),
   },
+  minimarketMedia[2],
   minimarketMedia[3],
-  minimarketMedia[4],
 ];
 
 const ecommerceCover = {
@@ -419,7 +434,7 @@ const proyectos = [
       "Minimarket Manager is in production at a family-run minimarket. The store PC records sales, updates stock and keeps the catalog available offline with Flask and SQLite. When connected, the system syncs data with Supabase, which also authenticates authorized accounts. Those accounts can view and make changes remotely through the admin site hosted on Render.",
     ),
     phoneMedia: minimarketCardMedia,
-    media: [minimarketMedia[1], minimarketMedia[8], minimarketMedia[6], minimarketMedia[4], minimarketMedia[9], minimarketMedia[2]],
+    media: [minimarketMedia[0], minimarketMedia[1], minimarketMedia[12], ...minimarketMedia.slice(2, 12)],
     detalles: [
       t(
         "Registra ventas y descuenta stock en el PC principal, incluso sin conexión a internet.",

@@ -187,7 +187,7 @@ test("separa la galería breve y el detalle completo de Minimarket Manager", () 
       name: /ver imagen siguiente de minimarket manager/i,
     }),
   );
-  expect(screen.getByAltText(/detalle de la venta en el reporte en escritorio/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/estadísticas de ventas y comparación de períodos/i)).toBeInTheDocument();
 
   fireEvent.click(
     screen.getByRole("button", {
@@ -202,7 +202,7 @@ test("separa la galería breve y el detalle completo de Minimarket Manager", () 
 
   fireEvent.keyDown(window, { key: "ArrowLeft" });
   expect(
-    screen.getByAltText(/carrito con productos y total/i),
+    screen.getByAltText(/punto de venta con productos y total/i),
   ).toBeInTheDocument();
 
   fireEvent.click(
@@ -212,7 +212,7 @@ test("separa la galería breve y el detalle completo de Minimarket Manager", () 
   );
 
   expect(
-    screen.getByAltText(/detalle de la venta en el reporte en ipad/i),
+    screen.getByAltText(/carrito con productos y total de la venta en ipad/i),
   ).toBeInTheDocument();
   expect(document.querySelector(".project-preview-tablet")).toBeInTheDocument();
 
@@ -225,7 +225,7 @@ test("permite arrastrar con el mouse la galería del celular", () => {
   render(<App />);
 
   fireEvent.click(screen.getByRole("button", { name: /ver imagen siguiente de minimarket manager/i }));
-  const firstImage = screen.getByAltText(/detalle de la venta en el reporte en escritorio/i);
+  const firstImage = screen.getByAltText(/estadísticas de ventas y comparación de períodos/i);
   const carousel = firstImage.closest(".phone-media");
 
   const dispatchPointer = (type, clientX) => {
@@ -241,7 +241,7 @@ test("permite arrastrar con el mouse la galería del celular", () => {
   dispatchPointer("pointermove", 90);
   dispatchPointer("pointerup", 90);
 
-  expect(screen.getByAltText(/estadísticas de ventas en escritorio/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/productos más vendidos y ventas por categoría/i)).toBeInTheDocument();
 });
 
 test("muestra el video solo en la tarjeta de El Rincón del Vino por dispositivo", () => {
